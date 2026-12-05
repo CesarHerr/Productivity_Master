@@ -5,7 +5,7 @@ purpose: build-substrate
 altitude: feature
 paradigm: 'Monolito modular en capas: SPA delgada + API Rails con operaciones de caso de uso transaccionales'
 scope: 'Entrega 1 (ciclo diario) y su extensión 1.1 (correcciones FR-12)'
-status: draft
+status: final
 created: '2026-12-05'
 updated: '2026-12-05'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-11, FR-13, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08]
@@ -24,10 +24,10 @@ companions: []
 
 ```mermaid
 flowchart LR
-  subgraph Frontend["frontend/ (Vue 3 + TS)"]
+  subgraph Frontend["repo productivity-master-web (Vue 3 + TS)"]
     V[views/components] --> S[stores Pinia] --> C[api/ cliente generado]
   end
-  subgraph Backend["backend/ (Rails API)"]
+  subgraph Backend["repo productivity-master-api (Rails API)"]
     CT[controllers] --> OP[operations/ casos de uso] --> M[models + domain/]
     CT --> Q[queries/ lecturas]
     Q --> M
@@ -39,11 +39,11 @@ flowchart LR
 
 | Capa | Ubicación | Responsabilidad |
 | --- | --- | --- |
-| Controllers | `backend/app/controllers/api/v1/` | Autenticar, parsear, invocar una operación o query, serializar. Sin reglas. |
-| Operations | `backend/app/operations/<contexto>/<verbo>.rb` | Un caso de uso = una clase; valida reglas, muta, registra historial, en una transacción. |
+| Controllers | `app/controllers/api/v1/` | Autenticar, parsear, invocar una operación o query, serializar. Sin reglas. |
+| Operations | `app/operations/<contexto>/<verbo>.rb` | Un caso de uso = una clase; valida reglas, muta, registra historial, en una transacción. |
 | Queries | `backend/app/queries/` | Lecturas compuestas (vista del día, progreso acumulado). Sin efectos. |
 | Domain | `backend/app/models/`, `backend/app/domain/` | Entidades, catálogos de estado, transiciones permitidas, Calendario. |
-| Frontend | `frontend/src/` | Vistas, stores por recurso, cliente API tipado. |
+| Frontend | `src/` (repo web) | Vistas, stores por recurso, cliente API tipado. |
 
 ## Invariants & Rules
 
@@ -97,13 +97,13 @@ flowchart TD
 
 - **Binds:** RF-001, S-01, RNF-004
 - **Prevents:** filtrar datos entre usuarios cuando exista más de uno.
-- **Rule:** Toda tabla raíz (`tareas`, `jornadas`, `preferencias_usuario`) tiene `user_id NOT NULL`, y toda tabla hija llega al usuario por su padre. Todo acceso parte de `Current.user` (`Current.user.tareas.find(id)`); `Modelo.find(id)` sin ámbito está prohibido en controllers, operations y queries. La autenticación usa sesión de servidor en cookie `httpOnly`, `SameSite=Lax`, con frontend y API servidos bajo el mismo origen. [ASSUMPTION: generador de autenticación de Rails 8]
+- **Rule:** Toda tabla raíz (`tareas`, `jornadas`, `preferencias_usuario`) tiene `user_id NOT NULL`, y toda tabla hija llega al usuario por su padre. Todo acceso parte de `Current.user` (`Current.user.tareas.find(id)`); `Modelo.find(id)` sin ámbito está prohibido en controllers, operations y queries. La autenticación usa sesión de servidor en cookie `httpOnly`, `SameSite=Lax`, con frontend y API servidos bajo el mismo origen. Se implementa con el generador de autenticación de Rails 8. [ADOPTED]
 
 ### AD-8 — Contrato de API único y tipos generados
 
 - **Binds:** all
 - **Prevents:** que los tipos TypeScript del frontend y el JSON de Rails diverjan.
-- **Rule:** El contrato OpenAPI en `backend/swagger/v1/openapi.yaml` es la fuente del contrato. Se genera desde los request specs y se versiona en git. El frontend genera `frontend/src/api/schema.d.ts` desde ese archivo y no escribe tipos de respuesta a mano. CI falla si el contrato generado difiere del versionado. [ASSUMPTION: rswag + openapi-typescript]
+- **Rule:** El repo API es el dueño del contrato: `swagger/v1/openapi.yaml`, generado desde los request specs con rswag y versionado en git. CI del API falla si el contrato generado difiere del versionado. El repo web guarda una copia en `src/api/openapi.yaml`, que solo se actualiza con `npm run api:sync`, y genera `src/api/schema.d.ts` con openapi-typescript. No se escriben tipos de respuesta a mano. CI del web falla si los tipos no corresponden a la copia. Dentro de `/api/v1`, los cambios del contrato son solo aditivos; un cambio incompatible exige `/api/v2` o un despliegue coordinado de ambos repos. [ADOPTED]
 
 ### AD-9 — Errores de negocio con códigos estables
 
@@ -115,7 +115,7 @@ flowchart TD
 
 - **Binds:** FR-5, FR-7, FR-13, RNF-003 (PROPUESTO)
 - **Prevents:** cerrar una jornada mientras otra operación incorpora o reprograma compromisos en ella.
-- **Rule:** Toda operación que lea y cambie el estado de una jornada o de sus compromisos toma `lock!` sobre las filas de jornada afectadas (origen y destino), en orden ascendente por `id`, al inicio de la transacción. Las mutaciones solicitadas desde la UI envían `lock_version` del recurso; si no coincide, la API responde `409`. [ASSUMPTION]
+- **Rule:** Toda operación que lea y cambie el estado de una jornada o de sus compromisos toma `lock!` sobre las filas de jornada afectadas (origen y destino), en orden ascendente por `id`, al inicio de la transacción. Las mutaciones solicitadas desde la UI envían `lock_version` del recurso; si no coincide, la API responde `409`. [ADOPTED]
 
 ## Consistency Conventions
 
@@ -137,16 +137,16 @@ flowchart TD
 
 | Name | Version |
 | --- | --- |
-| Ruby | 4.0.x |
+| Ruby | 4.0.10 |
 | Ruby on Rails (API-only) | 8.1.x (8.1.4.1) |
-| PostgreSQL | 18 [ASSUMPTION] |
-| TypeScript | 7.0.x |
+| PostgreSQL | 18 |
+| TypeScript | 6.0.x (fijada por create-vue) |
 | Vue | 3.5.x |
-| Vite | 8.4.x |
-| Vue Router | 5.6.x |
-| Pinia | 4.1.x |
-| Vitest | 5.1.x |
-| Playwright | 1.65.x |
+| Vite | 8.x |
+| Vue Router | 5.x |
+| Pinia | 4.x |
+| Vitest | 4.1.x (create-vue) |
+| Playwright | 1.6x |
 | create-vue (starter) | 3.24.x |
 | Docker Compose | entorno local |
 
@@ -174,24 +174,27 @@ flowchart LR
   R --> PG[(PostgreSQL 18)]
 ```
 
+Tres repositorios hermanos, todos en la cuenta CesarHerr:
+
 ```text
-Productivity_Master/
-  backend/                 # Rails API-only
-    app/controllers/api/v1/
-    app/operations/        # casos de uso (AD-2)
-    app/queries/           # lecturas compuestas
-    app/domain/            # calendario, transiciones, errores
-    app/models/
-    spec/                  # RSpec; request specs generan swagger/
-    swagger/v1/openapi.yaml
-  frontend/                # create-vue + TS
-    src/api/               # cliente + schema.d.ts generado (AD-8)
-    src/stores/
-    src/views/
-  e2e/                     # Playwright
-  docker-compose.yml       # postgres (+ servicios de desarrollo)
-  docs/  _bmad/  _bmad-output/
+Productivity_Master/            # producto: docs, PRD, arquitectura, BMAD (sin código de app)
+productivity-master-api/        # Rails API-only
+  app/controllers/api/v1/
+  app/operations/               # casos de uso (AD-2)
+  app/queries/                  # lecturas compuestas
+  app/domain/                   # calendario, transiciones, errores
+  app/models/
+  spec/                         # RSpec; request specs generan swagger/
+  swagger/v1/openapi.yaml       # contrato, fuente de verdad (AD-8)
+  docker-compose.yml            # PostgreSQL 18 para desarrollo y test
+productivity-master-web/        # create-vue + TS
+  src/api/                      # openapi.yaml (copia), schema.d.ts generado, cliente
+  src/stores/
+  src/views/
+  e2e/                          # Playwright contra una API local en marcha
 ```
+
+En desarrollo, el servidor de Vite hace de proxy de `/api` hacia `localhost:3000`, para mantener el mismo origen (AD-7).
 
 ## Capability → Architecture Map
 
@@ -214,7 +217,7 @@ Productivity_Master/
 
 | Tema | Motivo para diferirlo |
 | --- | --- |
-| Destino de despliegue y entornos remotos (VPS/Kamal, PaaS) | No hace falta hasta que la Entrega 1 sea usable localmente; el despliegue no condiciona las AD. |
+| Destino de despliegue y entornos remotos (VPS/Kamal, PaaS) | No hace falta hasta que la Entrega 1 sea usable localmente. Cualquier destino debe servir web y API bajo el mismo origen (reverse proxy), según AD-7. |
 | Respaldo, retención y monitoreo | Sin objetivos aprobados (línea base: no inventarlos). |
 | Tablas de objetivos, hitos, hábitos, periodos y estadísticas | Fuera de la Entrega 1; las AD-3, AD-4 y AD-7 aplican cuando se incorporen. |
 | Fórmulas de cumplimiento (DEC-63) | S-05: solo recuentos y sumas en `queries/`. |
