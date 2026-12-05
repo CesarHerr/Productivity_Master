@@ -72,7 +72,7 @@ No se permite incorporar por reprogramación ordinaria a una jornada destino CER
 
 Esta decisión no define fechas destino de correcciones históricas DEC-69 ni generaliza a recurrencias. Tampoco decide cuándo una reprogramación al mismo día procede sobre el compromiso original o cómo evitar bucles/duplicados; esas condiciones conservan su estado pendiente.
 
-## Criterios adicionales — PROPUESTOS para revisión
+## CA-DEC67-13 a CA-DEC67-15 — CONFIRMADOS
 
 | ID | Criterio | Origen |
 |---|---|---|
@@ -80,4 +80,4 @@ Esta decisión no define fechas destino de correcciones históricas DEC-69 ni ge
 | CA-DEC67-14 | No se incorpora un compromiso por reprogramación ordinaria a una jornada CERRADA; para una jornada del mismo día se exige reapertura explícita autorizada y justificada antes de incorporarlo. La operación no reabre silenciosamente. | DEC-67; CA-DEC61-01/02/03/04; FR-3. |
 | CA-DEC67-15 | El límite de fechas ordinarias no se aplica por inferencia a correcciones históricas ni aprueba creación de compromisos futuros, apertura futura, recurrencias o resolución de duplicados. Sus reglas específicas permanecen pendientes. | DEC-67; DEC-69; RF-027/RN-06. Restricción de alcance de la especificación. |
 
-CA-DEC67-13 a CA-DEC67-15 esperan aprobación para incorporación como CONFIRMADOS. Reprogramación al mismo día, bucles, destinos futuros, correcciones y prevención general de duplicados siguen pendientes. PRD draft.
+CA-DEC67-13 a CA-DEC67-15 fueron aprobados explícitamente sin modificaciones el 2026-12-05 e incorporados como CONFIRMADOS al borrador. Reprogramación al mismo día, bucles, destinos futuros, correcciones y prevención general de duplicados siguen pendientes; para la Entrega 1 rigen los supuestos S-06 y S-07 de [entrega-1-propuesta.md](entrega-1-propuesta.md). PRD draft.

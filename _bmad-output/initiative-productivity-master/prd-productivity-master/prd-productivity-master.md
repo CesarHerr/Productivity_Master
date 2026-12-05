@@ -2,7 +2,7 @@
 title: PRD — Productivity_Master
 status: draft
 created: 2026-10-11
-updated: 2026-10-12
+updated: 2026-12-05
 ---
 
 # PRD — Productivity_Master
@@ -1287,4 +1287,28 @@ Los candidatos resueltos permanecen antecedentes no elegibles como continuación
 
 El PO aprueba fecha local actual o posterior como destino elegible, no pasada; fecha actual según zona válida adoptada DEC-68. No incorporar a jornadas CERRADAS: si es el mismo día, requiere reapertura explícita autorizada con justificación antes de incorporar, sin reapertura automática. Correcciones históricas tienen alcance separado; elegibilidad futura no aprueba generación de compromisos ni apertura futura.
 
-CA-DEC67-13 a CA-DEC67-15 están PROPUESTOS para revisión en [la nota DEC-67](decision-dec-67.md), no criterios aprobados. Reprogramación al mismo día, bucles/duplicados, recurrencias y mecanismos de asignación futura siguen pendientes. PRD draft.
+CA-DEC67-13 a CA-DEC67-15 fueron aprobados; véase [la nota DEC-67](decision-dec-67.md). Reprogramación al mismo día, bucles/duplicados, recurrencias y mecanismos de asignación futura siguen pendientes; para la Entrega 1 rigen supuestos revisables (ver más abajo).
+
+#### CA-DEC67-13
+
+Una reprogramación ordinaria admite como fecha elegible la fecha local actual o una posterior; no permite una anterior a la actual. Las demás condiciones siguen aplicándose.
+
+**Estado:** CONFIRMADO. **Origen:** DEC-67, aprobación PO; RN-06; CA-DEC68-01/02/20.
+
+#### CA-DEC67-14
+
+No se incorpora un compromiso por reprogramación ordinaria a una jornada CERRADA; para una jornada del mismo día se exige reapertura explícita autorizada y justificada antes de incorporarlo. La operación no reabre silenciosamente.
+
+**Estado:** CONFIRMADO. **Origen:** DEC-67; CA-DEC61-01/02/03/04; FR-3.
+
+#### CA-DEC67-15
+
+El límite de fechas ordinarias no se aplica por inferencia a correcciones históricas ni aprueba creación de compromisos futuros, apertura futura, recurrencias o resolución de duplicados. Sus reglas específicas permanecen pendientes.
+
+**Estado:** CONFIRMADO. **Origen:** DEC-67; DEC-69; RF-027/RN-06. Restricción de alcance de la especificación.
+
+## Entrega 1 — alcance y supuestos de trabajo APROBADOS
+
+El PO aprueba (2026-12-05) el alcance de la Entrega 1 (ciclo diario), la Entrega 1.1 (correcciones históricas FR-12) y lo que queda fuera, junto con los supuestos de trabajo S-01 a S-08. Detalle en [entrega-1-propuesta.md](entrega-1-propuesta.md).
+
+Los supuestos son revisables: cubren temporalmente DEC-62, DEC-63, DEC-67, DEC-70 y DEC-74 para la Entrega 1, sin resolver esas decisiones ni convertirse en requisitos CONFIRMADOS. El stack de RNF-001 se mantiene (Vue 3 + TypeScript, Rails API-only, PostgreSQL). Se autoriza iniciar la arquitectura de la Entrega 1. PRD draft.
