@@ -85,7 +85,7 @@ flowchart TD
 
 - **Binds:** FR-8, FR-9, FR-7, CA-DEC67-13
 - **Prevents:** que distintos módulos o el cliente determinen "hoy" de forma distinta.
-- **Rule:** El cliente envía en cada request la cabecera `X-Time-Zone` con la zona IANA del navegador. Solo `Domain::Calendario` resuelve la zona efectiva (zona válida reportada → última zona válida del usuario → exigir selección, FR-8) y la fecha local actual. Ningún otro código usa `Date.today`, `Time.zone.today` ni fechas enviadas por el cliente como "hoy". `Jornada` guarda la zona usada al abrirse; `Avance` guarda sus instantes UTC y la zona usada al iniciar. Si no existe ninguna zona válida, las operaciones que dependen de la fecha responden `ZONA_REQUERIDA`.
+- **Rule:** El cliente envía en cada request la cabecera `X-Time-Zone` con la zona IANA del navegador. Solo `Calendario` (`app/domain/calendario.rb`) resuelve la zona efectiva (zona válida reportada → última zona válida del usuario → exigir selección, FR-8) y la fecha local actual. Ningún otro código usa `Date.today`, `Time.zone.today` ni fechas enviadas por el cliente como "hoy". `Jornada` guarda la zona usada al abrirse; `Avance` guarda sus instantes UTC y la zona usada al iniciar. Si no existe ninguna zona válida, las operaciones que dependen de la fecha responden `ZONA_REQUERIDA`.
 
 ### AD-6 — Estados como catálogos cerrados con transiciones explícitas
 
