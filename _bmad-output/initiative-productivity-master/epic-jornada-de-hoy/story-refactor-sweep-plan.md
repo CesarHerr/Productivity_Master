@@ -3,7 +3,7 @@ title: 'Refactor sweep: exigir lock_version en cierre y reapertura'
 type: 'refactor'
 ticket: '5'
 created: '2026-12-06'
-status: 'built'
+status: done
 baseline_revision: 'api 30270c524bf2ac2248fa35a70ee65e3ef7c478ae; web 7bbd6e3112d623d831349ae90617b6cc7fb44beb'
 route: 'oneshot'
 route_source: 'auto'
