@@ -3,7 +3,7 @@ title: 'CI del web y e2e en CI'
 type: 'chore'
 ticket: '7'
 created: '2026-12-06'
-status: 'built'
+status: done
 baseline_revision: 'web 3f7cf428babd1243e7ac85cfc98251442bf2f2c2; api 35e31d5e01e0984fabcd3d4f1f1b9e05791bdfae'
 route: 'oneshot'
 route_source: 'auto'
