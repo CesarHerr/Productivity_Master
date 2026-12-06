@@ -77,7 +77,7 @@ API (`../productivity-master-api`): la cookie es `cookies.signed[:session_id]` (
 **Acceptance Criteria:**
 - Given la variable sin definir, when se abre `/` sin sesión, then redirige a `/login` como hoy.
 - Given la cookie de desarrollo, when corre `sloplint --scope app --render --url http://localhost:5173/`, then renderiza la vista de hoy y no da ningún FAIL; lo mismo para `/login`.
-- Given los archivos de `src/`, when se busca un color hexadecimal o `font-family` fuera de `src/styles/tokens.css`, then no hay ninguno.
+- Given los archivos de `src/`, when se busca un color o una fuente literal (no un `var(--…)`) fuera de `src/styles/tokens.css`, then no hay ninguno.
 - Given la web rediseñada, when corren Vitest y el e2e de Playwright sin cambios, then pasan.
 - Given un teclado, when se recorre login y hoy con Tab, then cada control muestra el foco.
 
@@ -102,7 +102,7 @@ Pase 1 (lente quick): 8 hallazgos. Uno es falso; los otros siete son reales (0 h
 
 | Hallazgo | Veredicto | Ruta | Evidencia / acción |
 |---|---|---|---|
-| El grep del AC encuentra 5 `font-family` fuera de `tokens.css` | false | reject | Los cinco son `font-family: var(--font-…)`: no queda ninguna fuente ni color literal fuera de los tokens (Floor 1). El grep del plan era más amplio que el AC, y arreglarlo sería editar el plan. |
+| El grep del AC encuentra 5 `font-family` fuera de `tokens.css` | false | reject | Los cinco son `font-family: var(--font-…)`: no queda ninguna fuente ni color literal fuera de los tokens (Floor 1). El grep del plan era más amplio que el AC. Después, a pedido del PO, se corrigieron el comando y el AC para que busquen solo valores literales. |
 | `.hallmark/log.json` registra `mode: build`, sin `depth` | low | patch | `theme.mjs` toma `build` por defecto. La entrada ahora dice `mode: redesign`, `depth: full`. |
 | El esqueleto de carga no se anuncia (aria-label en un `div` genérico) | medium | patch | `role="status"` y texto oculto "Cargando la jornada de hoy…". |
 | El placeholder del selector perdió "p. ej." | low | patch | Restaurado `p. ej. America/Santiago`. |
@@ -121,7 +121,7 @@ Es un `redesign full` en alcance de app: no hay hero, forma de página ni presup
 - `cd ../productivity-master-web && npx vitest run && npm run type-check && npm run lint && npm run build` -- expected: todo verde.
 - `cd ../productivity-master-web && docker compose run --rm e2e` -- expected: el flujo esqueleto pasa.
 - `node .claude/skills/hallmark/scripts/sloplint.mjs src --scope app --genre modern-minimal --render --url http://localhost:5173/login --url http://localhost:5173/` (con `HALLMARK_SESSION_COOKIE`) -- expected: 0 FAIL; REFLEX corregidos o con waiver.
-- `grep -rnE '#[0-9a-fA-F]{3,8}\b|font-family' src --include=*.vue --include=*.css | grep -v src/styles/tokens.css` -- expected: sin resultados.
+- `grep -rnE "#[0-9a-fA-F]{3,8}\b|\b(oklch|rgba?|hsla?)\(|font-family:\s*[^v[:space:]]|font-family:\s*v[^a]" src --include='*.vue' --include='*.css' | grep -v '^src/styles/tokens.css:'` -- expected: sin resultados (código de salida 1). Busca colores (hex, `oklch()`, `rgb()`, `hsl()`) y fuentes escritos a mano; `font-family: var(--font-…)` usa un token y no cuenta.
 
 **Manual checks:**
 - Login, hoy sin abrir, abierta, cerrada, selector de zona y error, vistos con el navegador de Playwright MCP a 1280 y a 375 de ancho, en modo claro y en oscuro.
