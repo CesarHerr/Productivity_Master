@@ -3,7 +3,7 @@ title: 'Zona horaria: selección explícita y cambio con jornada abierta'
 type: 'feature'
 ticket: '2'
 created: '2026-12-05'
-status: 'built'
+status: done
 baseline_revision: 'api 50c3865af3961980ccbe5768bb92aa4d7a4f170a; web f401dd27ae7aff559fa66eb05bf914564680f911'
 route: 'full'
 route_source: 'auto'
