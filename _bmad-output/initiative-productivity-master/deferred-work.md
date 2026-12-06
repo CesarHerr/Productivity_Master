@@ -3,7 +3,7 @@
 - source_plan: none
   summary: Al proxy de desarrollo de Vite, en productivity-master-web, agregar una opción opt-in, solo de desarrollo, que inyecte la cookie de sesión. Así el render de Hallmark (`sloplint --url`, `capture.mjs`) puede revisar las pantallas que requieren login, y no solo `/login`.
   evidence: |
-    Pedido por el PO el 2026-12-06. Se incluirá en la historia de desarrollo visual de la web cuando exista; hoy ninguna épica tiene una.
+    Pedido por el PO el 2026-12-06. Asignado a la historia 1.6 ("Sistema visual de la web con Hallmark").
     Motivo: el render de Hallmark abre un navegador sin sesión, y toda ruta salvo `/login` redirige al login. Por ahora las pantallas con sesión se revisan con el lint estático (`sloplint src/views --scope app`) y con el navegador de Playwright MCP.
     Restricciones para implementarlo:
     - Desactivada por defecto. Solo se activa con una variable de entorno, por ejemplo `HALLMARK_SESSION_COOKIE`.
