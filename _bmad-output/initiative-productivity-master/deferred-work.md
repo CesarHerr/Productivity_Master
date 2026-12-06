@@ -11,3 +11,7 @@
     - Solo agrega la cookie si la petición no trae una.
     - La API sigue validando la sesión (AD-7). El valor se obtiene iniciando sesión con las credenciales de `.env`, y nunca se commitea.
     - Verificación: `sloplint --scope app --url http://localhost:5173/` renderiza la vista de hoy y no el login.
+
+- source_plan: `_bmad-output/initiative-productivity-master/epic-jornada-de-hoy/story-reabrir-la-jornada-de-hoy-con-justificacion-plan.md`
+  summary: Exigir `lock_version` en `POST /jornadas/:fecha/cierre` y `POST /jornadas/:fecha/reapertura` (AD-10); hoy es opcional y sin él no hay control de concurrencia.
+  evidence: `Cerrar` y `Reabrir` solo asignan `lock_version` cuando llega, y el contrato no lo marca como requerido. La web siempre lo envía. Encontrado en la revisión de la 1.4; candidato para el refactor 1.5.
