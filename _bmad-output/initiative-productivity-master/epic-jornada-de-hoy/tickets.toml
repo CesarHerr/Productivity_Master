@@ -23,13 +23,25 @@ hitl = false
 risk = "low"
 
 [[entry]]
+id = 6
+type = "story"
+title = "Sistema visual de la web con Hallmark"
+description = "Define con Hallmark el tema, los tokens y los estilos base de la web y aplica ese sistema a las pantallas existentes (login, vista de hoy y selector de zona), para que las historias siguientes lo reutilicen. Incluye la cookie de sesión opt-in, solo de desarrollo, en el proxy de Vite, para que el render de Hallmark llegue a las pantallas que requieren login."
+verify = "sloplint --scope app con --url sobre /login y / (con la cookie de desarrollo) queda sin FAIL; las pantallas usan solo tokens; Vitest y el e2e de Playwright pasan sin cambios de comportamiento."
+covers = []
+after = [2]
+hitl = true
+risk = "medium"
+references = ["deferred-work.md", "productivity-master-web/CLAUDE.md"]
+
+[[entry]]
 id = 3
 type = "story"
 title = "Jornadas anteriores abiertas: verlas y cerrarlas una por una"
 description = "La vista de hoy lista las jornadas pasadas aún abiertas y permite cerrar cada una conservando su fecha original."
 verify = "Con una jornada de ayer abierta, hoy se abre igual y la de ayer se cierra individualmente con su momento real (CA-JOR-26/27, CA-DEC64-05 a 07)."
 covers = ["R3"]
-after = [2]
+after = [6]
 hitl = false
 risk = "low"
 

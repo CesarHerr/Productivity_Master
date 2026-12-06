@@ -52,3 +52,4 @@ Jornadas sin compromisos. Bloquear el cierre por compromisos pendientes (CA-JOR-
 - Handoff: la historia 4 crea la validación de justificación de texto no vacío (CA-DEC65-04/07/08); epic-tareas-y-compromisos la reutiliza y le agrega categorías.
 - Decision: la historia 1 (esqueleto) se construyó antes de existir esta épica; se registra a posteriori (2026-12-05).
 - Decision: por ahora la apertura solo acepta la fecha de hoy (código APERTURA_FUERA_DE_HOY); la apertura histórica llega con epic-descanso-y-regularizacion (2026-12-05).
+- Decision: la historia 6 (sistema visual con Hallmark) va antes de la 3, para que las pantallas siguientes se construyan sobre ese sistema y no haya que rehacerlas. El PO eligió esta opción (2026-12-06).
