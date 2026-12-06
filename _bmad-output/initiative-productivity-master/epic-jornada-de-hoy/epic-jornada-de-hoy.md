@@ -5,7 +5,7 @@ parent: initiative-productivity-master
 covers: [FR-5, FR-7, FR-8]
 after: []
 assignee: ""
-status: in-progress
+status: done
 risk: medium
 ---
 
@@ -53,3 +53,5 @@ Jornadas sin compromisos. Bloquear el cierre por compromisos pendientes (CA-JOR-
 - Decision: la historia 1 (esqueleto) se construyó antes de existir esta épica; se registra a posteriori (2026-12-05).
 - Decision: por ahora la apertura solo acepta la fecha de hoy (código APERTURA_FUERA_DE_HOY); la apertura histórica llega con epic-descanso-y-regularizacion (2026-12-05).
 - Decision: la historia 6 (sistema visual con Hallmark) va antes de la 3, para que las pantallas siguientes se construyan sobre ese sistema y no haya que rehacerlas. El PO eligió esta opción (2026-12-06).
+- Decision: la historia 7 (CI del web con e2e de Playwright contra la API) se agregó para cumplir el punto 5 de "Done when" (2026-12-06).
+- Cierre: historias 1 a 7 construidas y mergeadas; la CI de api y web pasa, incluida la verificación del contrato. Épica cerrada (2026-12-06).
