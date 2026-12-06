@@ -3,7 +3,7 @@ title: 'Reabrir la jornada de hoy con justificación'
 type: 'feature'
 ticket: '4'
 created: '2026-12-06'
-status: 'built'
+status: done
 baseline_revision: 'api 25aa8cb6cb0f825c9c6aa8ed9b251fc1e87130f5; web 16c66a89897c1106de49f3c98a1b8f85dfe19904'
 route: 'full'
 route_source: 'auto'
