@@ -3,7 +3,7 @@ title: 'Sistema visual de la web con Hallmark'
 type: 'feature'
 ticket: '6'
 created: '2026-12-06'
-status: 'built'
+status: done
 baseline_revision: 'web 03ff683ecadd605722c037f30a5a0c90a5015860'
 route: 'full'
 route_source: 'auto'
