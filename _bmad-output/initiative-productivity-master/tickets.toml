@@ -1,0 +1,42 @@
+# Épicas de la Entrega 1 (+1.1), en orden de construcción.
+
+[[epic]]
+id = 1
+slug = "epic-jornada-de-hoy"
+title = "La persona entra y gestiona la jornada de hoy"
+covers = ["FR-5", "FR-7", "FR-8"]
+
+[[epic]]
+id = 2
+slug = "epic-tareas-y-compromisos"
+title = "Las tareas se asumen como compromisos y se resuelven antes de cerrar"
+covers = ["FR-3", "FR-4", "FR-6", "FR-11"]
+after = [{ epic = 1, needs = "jornada de hoy abierta/cerrada y Calendario" }]
+
+[[epic]]
+id = 3
+slug = "epic-avances"
+title = "Los avances se registran en su fecha real sin doble conteo"
+covers = ["FR-1"]
+after = [{ epic = 2, needs = "compromisos sobre los que registrar avances" }]
+
+[[epic]]
+id = 4
+slug = "epic-reprogramacion-y-continuidad"
+title = "Reprogramar continúa la misma tarea conservando lo planificado y lo avanzado"
+covers = ["FR-1", "FR-2", "FR-13"]
+after = [{ epic = 2, needs = "compromisos y categorías de justificación" }, { epic = 3, needs = "avances para conservar y acumular" }]
+
+[[epic]]
+id = 5
+slug = "epic-descanso-y-regularizacion"
+title = "Descansar y regularizar días pasados sin perder historial"
+covers = ["FR-5", "FR-9"]
+after = [{ epic = 4, needs = "reprogramación para trasladar compromisos" }]
+
+[[epic]]
+id = 6
+slug = "epic-correcciones-historicas"
+title = "Corregir jornadas cerradas con justificación y auditoría (Entrega 1.1)"
+covers = ["FR-12"]
+after = [{ epic = 4, needs = "reprogramación y coincidencias" }, { epic = 5, needs = "jornadas históricas cerradas" }]
