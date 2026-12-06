@@ -3,7 +3,7 @@ title: 'Jornadas anteriores abiertas: verlas y cerrarlas una por una'
 type: 'feature'
 ticket: '3'
 created: '2026-12-06'
-status: 'built'
+status: done
 baseline_revision: 'api 2078cb2fd9afb08643b36c7b862f9a55e588c6b0; web a2b5276ed83494450848154f1c0ad5652c662a3b'
 route: 'full'
 route_source: 'auto'
