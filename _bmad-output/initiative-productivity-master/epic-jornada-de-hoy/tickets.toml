@@ -66,3 +66,14 @@ covers = []
 after = [4]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 7
+type = "story"
+title = "CI del web y e2e en CI"
+description = "Workflow de GitHub Actions en productivity-master-web con lint, type-check, Vitest, build y verificación del contrato, más un job e2e que levanta la API y corre Playwright contra la web, para cumplir el punto 5 de 'Done when'."
+verify = "En un PR del web la CI pasa con lint, type-check, Vitest, build, api:check, contrato igual al de la API y el e2e de Playwright ejecutado (no saltado) contra la API real."
+covers = []
+after = [5]
+hitl = true
+risk = "medium"
