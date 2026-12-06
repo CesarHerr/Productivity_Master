@@ -1,0 +1,56 @@
+# Historias de la épica 1, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Esqueleto: login, Calendario y abrir/cerrar la jornada de hoy"
+description = "Repos api y web con CI y contrato OpenAPI, login de un usuario, Calendario por X-Time-Zone y apertura/cierre de la jornada de hoy sin compromisos."
+verify = "Playwright entra, abre y cierra la jornada de hoy; RSpec cubre CA-JOR-02/03/08/09/19 y CA-DEC68-01/20/23/26/27."
+covers = ["R1", "R2", "R5"]
+after = []
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Zona horaria: selección explícita y cambio con jornada abierta"
+description = "Pantalla para elegir zona cuando el navegador no la informa y reglas de cambio de zona que conservan fecha y zona de la jornada abierta."
+verify = "Sin zona se pide elegir una antes de abrir; al cambiar de zona con jornada abierta, su fecha y zona no cambian y 'hoy' usa la nueva (CA-DEC68-05 a 10, 21, 22, 24, 25, 27, 28)."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Jornadas anteriores abiertas: verlas y cerrarlas una por una"
+description = "La vista de hoy lista las jornadas pasadas aún abiertas y permite cerrar cada una conservando su fecha original."
+verify = "Con una jornada de ayer abierta, hoy se abre igual y la de ayer se cierra individualmente con su momento real (CA-JOR-26/27, CA-DEC64-05 a 07)."
+covers = ["R3"]
+after = [2]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Reabrir la jornada de hoy con justificación"
+description = "Reapertura explícita y justificada de la jornada CERRADA del día actual, con historial de apertura, cierre y reapertura."
+verify = "Cerrar, reabrir con texto y volver a cerrar hoy deja cuatro registros distinguibles; sin texto o con fecha anterior se rechaza (CA-DEC61-01 a 08, CA-DEC68-03, CA-DEC65-07/08)."
+covers = ["R4"]
+after = [3]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza acumulada de la épica, definida al iniciar a partir de los hallazgos de revisión diferidos."
+verify = "Las suites de ambos repos y la CI pasan sin cambios de comportamiento."
+covers = []
+after = [4]
+hitl = false
+risk = "low"
