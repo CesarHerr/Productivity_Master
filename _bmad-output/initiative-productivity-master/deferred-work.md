@@ -23,3 +23,11 @@
 - source_plan: `_bmad-output/initiative-productivity-master/epic-tareas-y-compromisos/story-codigos-de-error-de-negocio-centralizados-plan.md`
   summary: Actualizar `productivity-master-web/CLAUDE.md` (Design work, 4.º punto). Hoy dice que se entra a las pantallas con sesión "con las credenciales de `.env`"; desde la 2.1 corresponde usar un usuario desechable de `POST /api/v1/e2e/usuarios`, como ya hace el README.
   evidence: La 2.1 vació `web/.env.example` (ya no tiene `E2E_EMAIL`/`E2E_PASSWORD`), pero `CLAUDE.md:10` sigue igual. Se difiere porque corregirlo edita un archivo de contexto de agente. Los `.env` locales que ya existen conservan sus credenciales, así que no rompe nada todavía.
+
+- source_plan: `_bmad-output/initiative-productivity-master/epic-tareas-y-compromisos/story-tracer-crear-una-tarea-en-la-jornada-de-hoy-abierta-plan.md`
+  summary: Pedir la meta de la tarea (S-04: sin meta, minutos, o cantidad con unidad) en el formulario de la web. El PO la asignó a la historia 5 (Tareas activas y planificar hoy sin abrir).
+  evidence: En la 2.2 la API acepta, valida y copia la meta como valores planificados del compromiso, pero el formulario pide solo el título. Ninguna historia de la épica 2 incluía la meta en la interfaz (party mode, 2026-12-07).
+
+- source_plan: `_bmad-output/initiative-productivity-master/epic-tareas-y-compromisos/story-tracer-crear-una-tarea-en-la-jornada-de-hoy-abierta-plan.md`
+  summary: `Errores.justificacion!` usa `String#strip`, que no quita espacios Unicode (NBSP, U+3000); una justificación hecha solo de esos espacios se acepta. Recortar con `[[:space:]]`, como `Tareas::Crear#titulo!` desde la 2.2.
+  evidence: `" 　".strip.empty?` da `false` en Ruby. Lo encontró la revisión de la 2.2; es previo a esa historia (1.4/2.1). La 4 y la 7 reutilizan el helper, así que conviene corregirlo antes o dentro de la 4.
