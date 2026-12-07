@@ -19,3 +19,7 @@
 - source_plan: `_bmad-output/initiative-productivity-master/epic-jornada-de-hoy/story-refactor-sweep-plan.md`
   summary: Centralizar los códigos de error de negocio en `app/domain/errores.rb` y nombrarlos en el contrato, como pide AD-9 ("se definen en `app/domain/errores.rb` y se documentan en el contrato").
   evidence: Hoy solo `ZONA_REQUERIDA` vive en `Errores`; el resto (`JORNADA_NO_CERRABLE`, `JUSTIFICACION_REQUERIDA`, `VERSION_REQUERIDA`, …) son literales en las operaciones, y el contrato describe los 422 solo con el esquema `Error`, sin enumerar códigos. Encontrado en la revisión de la 1.5.
+
+- source_plan: `_bmad-output/initiative-productivity-master/epic-tareas-y-compromisos/story-codigos-de-error-de-negocio-centralizados-plan.md`
+  summary: Actualizar `productivity-master-web/CLAUDE.md` (Design work, 4.º punto). Hoy dice que se entra a las pantallas con sesión "con las credenciales de `.env`"; desde la 2.1 corresponde usar un usuario desechable de `POST /api/v1/e2e/usuarios`, como ya hace el README.
+  evidence: La 2.1 vació `web/.env.example` (ya no tiene `E2E_EMAIL`/`E2E_PASSWORD`), pero `CLAUDE.md:10` sigue igual. Se difiere porque corregirlo edita un archivo de contexto de agente. Los `.env` locales que ya existen conservan sus credenciales, así que no rompe nada todavía.
