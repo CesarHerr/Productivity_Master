@@ -11,7 +11,7 @@ id = 2
 slug = "epic-tareas-y-compromisos"
 title = "Las tareas se asumen como compromisos y se resuelven antes de cerrar"
 covers = ["FR-3", "FR-4", "FR-6", "FR-11"]
-after = [{ epic = 1, needs = "jornada de hoy abierta/cerrada y Calendario" }]
+after = [{ epic = 1, needs = "jornada de hoy abierta/cerrada y Calendario (1.1); validación de justificación de texto (1.4)" }]
 
 [[epic]]
 id = 3
