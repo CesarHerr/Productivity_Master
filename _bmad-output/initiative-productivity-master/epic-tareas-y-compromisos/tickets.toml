@@ -1,0 +1,114 @@
+# Historias de la épica 2, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Códigos de error de negocio centralizados"
+description = "Mueve todos los códigos de error de negocio existentes (JORNADA_NO_CERRABLE, JUSTIFICACION_REQUERIDA, VERSION_REQUERIDA, APERTURA_FUERA_DE_HOY, ...) a app/domain/errores.rb, extrae de Jornadas::Reabrir la validación de texto no vacío a un helper de dominio que reutilizan la 4 y la 7, enumera los códigos en el contrato (AD-9, diferido de la 1.5) y aísla los datos del e2e (reset o usuario por test, solo en entorno de test) para que cada test de Playwright parta de un estado conocido."
+verify = "Ninguna operación usa un literal de código; el openapi.yaml enumera los códigos de cada 422; el e2e existente pasa dos veces seguidas sobre datos aislados; RSpec, la verificación del contrato y la CI de api y web pasan sin cambios de comportamiento."
+covers = []
+after = []
+hitl = false
+risk = "low"
+references = ["deferred-work.md", "architecture-entrega-1/architecture-entrega-1.md (AD-9)"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Tracer: crear una tarea en la jornada de hoy abierta"
+description = "Tablas tareas y compromisos (con lock_version y valores planificados fijados al crear) y sus *_transiciones (estado anterior y nuevo, categoria, explicacion, actor, ocurrido_en) con CHECK de catálogo; mapas de transición de tarea y compromiso en app/domain/transiciones que rechazan lo no aprobado; Tareas::Crear que, con lock! de la jornada, crea tarea ACTIVA y compromiso PENDIENTE juntos en la jornada ABIERTA de hoy; POST /api/v1/tareas; compromisos en GET /hoy; formulario y lista en la vista de hoy."
+verify = "Playwright abre hoy, crea una tarea y la ve como compromiso PENDIENTE sin pasos extra; RSpec cubre CA-DEC62-10 a 13, 15, 17, 34 a 37, 39 (no existe EN_PROGRESO) y 41."
+covers = ["R1", "R2"]
+after = [1, "1.1"]
+hitl = false
+risk = "medium"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-2, AD-3, AD-4, AD-6, AD-10)"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Completar un compromiso y bloquear el cierre con PENDIENTES"
+description = "Compromisos::Completar y POST /compromisos/:id/cumplimiento con confirmación explícita y lock_version obligatorio, solo en jornada ABIERTA, que escribe su transición; Jornadas::Cerrar rechaza con JORNADA_CON_PENDIENTES mientras quede algún PENDIENTE; abrir no toca los compromisos. La 7 reutiliza esta operación."
+verify = "Playwright: cerrar con un PENDIENTE se rechaza; tras completarlo el cierre funciona y la jornada no se cerró sola; RSpec (con factory de compromiso en jornada SIN_ABRIR) cubre CA-JOR-04 a 07, CA-DEC60-03 y 04."
+covers = ["R3", "R4"]
+after = [2]
+hitl = false
+risk = "medium"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-3, AD-10)"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Cancelar un compromiso con categoría y explicación"
+description = "Catálogo de categorías de justificación (app/domain/categorias_justificacion) y Compromisos::Cancelar con POST /compromisos/:id/cancelacion y lock_version obligatorio, solo en jornada ABIERTA, que exige categoría y explicación no vacía con el helper de la 1 y escribe su transición; la tarea sigue ACTIVA. La 7 reutiliza esta validación."
+verify = "Playwright cancela un compromiso con categoría y texto y luego cierra el día; sin categoría o con texto en blanco se rechaza; RSpec cubre CA-DEC65-01 a 06 (Salud o descanso no cierra ni marca descanso), CA-DEC62-14, 19 y 38."
+covers = ["R5"]
+after = [3, "1.4"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Cancelación definitiva en la API"
+description = "Tareas::CancelarDefinitivamente y POST /tareas/:id/cancelacion_definitiva con lock_version, que recibe justificación y una resolución preparada por cada compromiso sin resolver (cumplimiento si su jornada está ABIERTA, o cancelación con categoría y explicación, permitida aquí también en jornadas SIN_ABRIR) y aplica todo en una transacción con lock de las jornadas en orden de id, reutilizando las operaciones de la 3 y la 4; deja un servicio de aplicación de resoluciones que reutiliza la 9."
+verify = "RSpec: sin justificación, con un compromiso sin resolución válida o con fallo a mitad no cambia nada; un PENDIENTE de un día futuro (creado con factory) se cancela dentro del procedimiento; con todo válido la tarea queda CANCELADA_DEFINITIVAMENTE, sin PENDIENTES y con historial; cubre CA-DEC62-21 a 25, 28, 31, 32 y CA-DEC65-07 y 10."
+covers = ["R6"]
+after = [4]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Tareas activas y planificar hoy sin abrir"
+description = "Vista de tareas activas (incluidas las sin compromisos), crear una tarea sin jornada, e incorporar una tarea activa a la jornada de hoy SIN_ABRIR o ABIERTA sin abrirla (Jornada.para con lock!); si ya tiene un compromiso PENDIENTE ese día no se crea otro y se devuelve el existente (S-06)."
+verify = "Playwright planifica una tarea en hoy SIN_ABRIR y la jornada sigue SIN_ABRIR; incorporarla otra vez no duplica; una tarea con su compromiso cancelado sigue en tareas activas y se vuelve a incorporar; RSpec cubre CA-DEC60-01, CA-DEC62-18 y 20."
+covers = ["R3", "R6"]
+after = [7]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Planificar en fechas futuras"
+description = "Vista del día parametrizada por fecha (/dia/:fecha; / sigue siendo hoy) con selector de fecha, que para una jornada futura (SIN_ABRIR, no se puede abrir) permite crear o incorporar tareas con las mismas reglas y lock de la 5; las fechas pasadas y las jornadas CERRADA se rechazan con su código. La épica de reprogramación reutiliza esta vista como destino."
+verify = "Playwright planifica una tarea para mañana, hoy no cambia y la jornada de mañana queda SIN_ABRIR con el compromiso PENDIENTE; planificar en una fecha pasada se rechaza."
+covers = ["R3"]
+after = [5]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Cancelación definitiva en la web"
+description = "Desde tareas activas, formulario que muestra los compromisos sin resolver, prepara una resolución por cada uno sin efectos según las acciones permitidas que da la API (la fila de un día sin abrir explica que solo se puede cancelar), permite abandonar o desistir para reprogramar (por ahora solo cierra el formulario sin aplicar nada) dejando la tarea ACTIVA, y confirma contra la API de la 7; el componente de preparación lo reutiliza la 9."
+verify = "Playwright: abandonar con todo preparado no cambia nada; confirmar con todo válido cancela la tarea y resuelve sus compromisos; Vitest cubre CA-DEC62-26, 27, 29, 30, 33 y 40."
+covers = ["R6"]
+after = [6]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Finalizar una tarea"
+description = "Tareas::Completar y su acción en la web (S-08): pasa la tarea de ACTIVA a COMPLETADA con el mismo mecanismo de la cancelación definitiva, preparando una resolución por cada compromiso sin resolver y aplicando todo junto; reutiliza el servicio de la 7 y el componente de la 8."
+verify = "Playwright finaliza una tarea con un PENDIENTE preparado como cumplido y queda COMPLETADA sin PENDIENTES; completar un compromiso no completa la tarea; RSpec cubre la atomicidad igual que la 7."
+covers = ["R6"]
+after = [8]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza acumulada de la épica, definida al iniciar a partir de los hallazgos de revisión diferidos."
+verify = "Las suites de ambos repos y la CI pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+hitl = false
+risk = "low"

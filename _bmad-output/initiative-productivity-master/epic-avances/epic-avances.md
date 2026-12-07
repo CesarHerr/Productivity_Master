@@ -21,7 +21,7 @@ El propietario ve cuánto avanzó cada tarea y cada día, y esas cifras coincide
 ## Requirements
 
 - R1 (RF-016, S-03, S-04): registrar tiempo o cantidad sobre un compromiso de una jornada ABIERTA; meta opcional en minutos o cantidad. CA-DEC60-02, CA-DEC60-04.
-- R2 (FR-1, RF-017): avances atribuidos a su fecha real; progreso acumulado por tarea sin doble conteo. CA-DEC62-05, CA-DEC62-06, CA-DEC62-39.
+- R2 (FR-1, RF-017): avances atribuidos a su fecha real; progreso acumulado por tarea sin doble conteo. CA-DEC62-05, CA-DEC62-06, CA-DEC62-16, CA-DEC62-39 (la parte de avances).
 - R3 (FR-8): sesiones que cruzan medianoche o cambian de zona se atribuyen a la fecha de inicio. CA-DEC68-11 a 19.
 - R4 (S-05): solo recuentos y sumas por día y por tarea, sin porcentajes.
 
@@ -44,3 +44,4 @@ Sin reprogramación: conservar avances al reprogramar es de epic-reprogramacion-
 ## Notes
 
 - Waits on epic-tareas-y-compromisos because: los avances pertenecen a compromisos.
+- Decision: recibe de epic-tareas-y-compromisos CA-DEC62-16 y la parte de avances de CA-DEC62-39 (2026-12-06).
