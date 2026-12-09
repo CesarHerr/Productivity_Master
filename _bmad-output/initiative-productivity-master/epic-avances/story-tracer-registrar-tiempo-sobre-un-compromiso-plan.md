@@ -3,14 +3,14 @@ title: 'Registrar tiempo sobre un compromiso'
 type: 'feature'
 ticket: '1'
 created: '2026-12-09'
-status: 'in-review'
+status: 'built'
 baseline_revision: 'e678649f1d0cc99fa32c4f030c42ccc897d54769'
 route: 'full'
 route_source: 'auto'
 risk: 'medium'
-review: ''
-review_source: ''
-lenses_ran: []
+review: 'quick'
+review_source: 'pinned'
+lenses_ran: ['quick']
 review_loop_iteration: 0
 context: []
 ---
@@ -78,13 +78,19 @@ Cuerpo: `{ inicio: "HH:MM", fin: "HH:MM" }`.
 - Una hora que el reloj repite por cambio de horario se toma en su primera aparición; una que se salta es `HORARIO_INVALIDO`.
 - Las acciones de cada fila pasan a una línea propia: con tres botones no cabían junto al título.
 - Verificación (2026-12-09): RSpec 286/0, rubocop limpio; Vitest 80/80, type-check, lint, `api:check` y Playwright chromium 11/11.
-- Revisión con subagente: pendiente de autorización.
+- Revisión rápida con subagente hecha (2026-12-09); tras los parches, RSpec 289/0 y rubocop limpio.
 
 ## Plan Change Log
 
 - 2026-12-09: el login quedó exento del límite (10 cada 3 min) para los usuarios desechables `e2e-*@example.test`, solo con E2E habilitado en development/test. Con el test nuevo la suite hace 11 logins y fallaba.
 
 ## Review Triage Log
+
+| Hallazgo | Veredicto | Ruta | Evidencia |
+|---|---|---|---|
+| CA-DEC68-27/28 sin test que los cite | low | patch | El `verify` del ticket los exige y solo había un `Calendario.new(nil)`. Añadido en `avances_spec.rb`. |
+| La exención del límite de login no tenía test | medium | patch | No había ningún spec del límite. Añadido en `sessions_spec.rb`. |
+| Una hora repetida por cambio de horario se lee como su primera aparición | low | rechazado | Real en `Calendario#instante`; ocurre una hora al año y distinguirla exige preguntar cuál era. |
 
 ## Design Notes
 
