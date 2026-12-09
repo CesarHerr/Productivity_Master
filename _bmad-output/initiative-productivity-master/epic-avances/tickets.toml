@@ -1,0 +1,71 @@
+# Historias de la épica 3, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: registrar tiempo sobre un compromiso"
+description = "Tabla avances (solo inserción, ya con cantidad, unidad e inicio y fin opcionales), una única query de suma de avances que reutilizan la 4 y la 5, Avances::Registrar y POST /compromisos/:id/avances con inicio y fin, solo para un compromiso PENDIENTE en jornada ABIERTA, sin solapar otra sesión de la persona, con fecha_ejecucion e instantes calculados por Calendario en la zona del navegador, y en la vista de hoy el formulario y la suma de minutos del compromiso."
+verify = "Playwright registra 30 minutos en un compromiso de hoy y los ve sumados; RSpec cubre CA-DEC60-02 y 04, CA-DEC62-39 (sin cambio de estado), CA-DEC68-27 y 28 (ZONA_REQUERIDA) y el rechazo de un compromiso resuelto, de un solape y de un fin anterior o futuro; las horas del e2e no dependen de la hora en que corre."
+covers = ["R1", "R2"]
+after = ["2.2", "2.3"]
+hitl = false
+risk = "medium"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-3, AD-4, AD-5)"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Sesiones que cruzan medianoche o cambian de zona"
+description = "El formulario y la operación admiten una sesión con inicio hoy o ayer, incluida la que termina después de medianoche, atribuida entera a su fecha de inicio en la zona vigente al registrar, también sobre jornadas anteriores abiertas."
+verify = "RSpec con reloj fijo cubre 23:40–00:20 (40 minutos en la fecha de inicio) y CA-DEC68-11 a 16 y 18 y rechaza inicios anteriores a ayer; Playwright registra una sesión que cruza medianoche sobre una jornada anterior abierta, preparada con un endpoint solo de test."
+covers = ["R3"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-4, AD-5)"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Registrar avance de cantidad"
+description = "Registrar acepta una cantidad en la unidad de la meta, sin inicio ni fin y fechada hoy o ayer a elección, solo si la tarea tiene meta de cantidad."
+verify = "Playwright registra una cantidad y la ve sumada con su unidad; RSpec rechaza cantidad en una tarea sin meta de cantidad y valores no positivos."
+covers = ["R1"]
+after = [2]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Anular un avance"
+description = "La persona ve los avances de un compromiso y anula uno con confirmación, mediante un registro de anulación que lo excluye de las sumas sin editarlo ni borrarlo, solo si el compromiso está PENDIENTE y la jornada ABIERTA."
+verify = "Playwright anula un avance y la suma baja; RSpec rechaza anular dos veces, en un compromiso resuelto o en jornada cerrada, libera el horario anulado y comprueba que el avance original no cambia."
+covers = ["R2"]
+after = [3]
+hitl = false
+risk = "low"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-3)"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Progreso acumulado por tarea y totales por día"
+description = "queries calcula, sin almacenarlos, el acumulado de cada tarea y los totales de cada día por fecha_ejecucion, y los muestra en hoy, en el detalle de fecha y en la lista de tareas, frente a la meta y con las cantidades separadas por unidad, como sumas sin porcentajes."
+verify = "Playwright ve el acumulado de una tarea con avances en dos compromisos y el total del día; RSpec cubre CA-DEC62-05, 06 y 16 (registrar no crea compromiso) y que lo anulado no suma."
+covers = ["R2", "R4"]
+after = [4]
+hitl = false
+risk = "medium"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-4)"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4, 5]
+hitl = false
+risk = "low"
