@@ -3,8 +3,8 @@ title: 'Registrar tiempo sobre un compromiso'
 type: 'feature'
 ticket: '1'
 created: '2026-12-09'
-status: 'ready-for-dev'
-baseline_revision: ''
+status: 'in-review'
+baseline_revision: 'e678649f1d0cc99fa32c4f030c42ccc897d54769'
 route: 'full'
 route_source: 'auto'
 risk: 'medium'
@@ -58,14 +58,14 @@ Cuerpo: `{ inicio: "HH:MM", fin: "HH:MM" }`.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `db/migrate` + `app/models/avance.rb` -- `compromiso_id`, `user_id`, `minutos`, `cantidad`, `unidad`, `inicio_en`, `fin_en`, `zona`, `fecha_ejecucion`, `created_at`; CHECK: tiempo (minutos > 0 con inicio y fin) o cantidad (> 0 con unidad, sin horas); modelo de solo lectura una vez guardado.
-- [ ] `app/domain/calendario.rb` -- convertir "HH:MM" de hoy en instante de la zona efectiva.
-- [ ] `app/operations/avances/registrar.rb` -- `lock!` de la persona (serializa el solape) y de la jornada, reglas de la matriz.
-- [ ] `app/queries/avances_vigentes.rb` -- única suma de avances; `CompromisoJson` añade `avance_minutos`.
-- [ ] ruta, `AvancesController`, `errores.rb`, `E2e.limpiar!`, specs y `openapi.yaml`.
-- [ ] Web `api:sync`, `endpoints.ts`, `mensajes.ts`, `stores/hoy.ts`.
-- [ ] `ListaCompromisos.vue` -- acción "Registrar tiempo" (solo si recibe `registrar`, hoy) y minutos de la fila.
-- [ ] Vitest del formulario y Playwright del registro.
+- [x] `db/migrate` + `app/models/avance.rb` -- `compromiso_id`, `user_id`, `minutos`, `cantidad`, `unidad`, `inicio_en`, `fin_en`, `zona`, `fecha_ejecucion`, `created_at`; CHECK: tiempo (minutos > 0 con inicio y fin) o cantidad (> 0 con unidad, sin horas); modelo de solo lectura una vez guardado.
+- [x] `app/domain/calendario.rb` -- convertir "HH:MM" de hoy en instante de la zona efectiva.
+- [x] `app/operations/avances/registrar.rb` -- `lock!` de la persona (serializa el solape) y de la jornada, reglas de la matriz.
+- [x] `app/queries/avances_vigentes.rb` -- única suma de avances; `CompromisoJson` añade `avance_minutos`.
+- [x] ruta, `AvancesController`, `errores.rb`, `E2e.limpiar!`, specs y `openapi.yaml`.
+- [x] Web `api:sync`, `endpoints.ts`, `mensajes.ts`, `stores/hoy.ts`.
+- [x] `ListaCompromisos.vue` -- acción "Registrar tiempo" (solo si recibe `registrar`, hoy) y minutos de la fila.
+- [x] Vitest del formulario y Playwright del registro.
 
 **Acceptance Criteria:**
 - Given un compromiso PENDIENTE de hoy, when registra 30 minutos, then la fila muestra 30 min, también tras recargar, y sigue PENDIENTE.
@@ -73,7 +73,16 @@ Cuerpo: `{ inicio: "HH:MM", fin: "HH:MM" }`.
 
 ## Implementation Notes
 
+- Implementado directamente (sin subagente de implementación). Commits en la rama `epic/3-avances` de api y web; base api `42984e6`, web `82e4cec`.
+- La persona se bloquea con `FOR NO KEY UPDATE`: un `FOR UPDATE` chocaría con la FK `user_id` de los historiales que Completar y Cancelar escriben bajo el bloqueo de jornada (deadlock).
+- Una hora que el reloj repite por cambio de horario se toma en su primera aparición; una que se salta es `HORARIO_INVALIDO`.
+- Las acciones de cada fila pasan a una línea propia: con tres botones no cabían junto al título.
+- Verificación (2026-12-09): RSpec 286/0, rubocop limpio; Vitest 80/80, type-check, lint, `api:check` y Playwright chromium 11/11.
+- Revisión con subagente: pendiente de autorización.
+
 ## Plan Change Log
+
+- 2026-12-09: el login quedó exento del límite (10 cada 3 min) para los usuarios desechables `e2e-*@example.test`, solo con E2E habilitado en development/test. Con el test nuevo la suite hace 11 logins y fallaba.
 
 ## Review Triage Log
 
