@@ -3,14 +3,14 @@ title: 'Regularizar días pasados'
 type: 'feature'
 ticket: '2'
 created: '2026-12-10'
-status: 'ready-for-dev'
-baseline_revision: ''
+status: 'built'
+baseline_revision: 'api 2e72a5e6f9372d2696b88bf7d80e367c1cf7efc9, web 60d55122eed650a1a2a43e7ed32fded3073164d8'
 route: 'full'
 route_source: 'auto'
 risk: 'high'
-review: ''
-review_source: ''
-lenses_ran: []
+review: 'quick'
+review_source: 'pinned'
+lenses_ran: ['quick']
 review_loop_iteration: 0
 context: []
 ---
@@ -61,14 +61,14 @@ Web (`productivity-master-web`):
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `abrir.rb`, `errores.rb` -- abrir hoy o antes; mensaje «No se puede abrir una jornada futura.».
-- [ ] `estado_hoy.rb`, `swagger_helper.rb` -- `jornadas_sin_abrir_anteriores`.
-- [ ] e2e de la API -- `jornada_de_ayer!` admite crear el ayer SIN_ABRIR.
-- [ ] specs de operación y de request, `openapi.yaml` -- la matriz y el contrato.
-- [ ] web `api:sync`, `mensajes.ts`, `stores/hoy.ts` (`abrirAnterior`), `stores/dia.ts` (`abrir`).
-- [ ] `JornadasAnteriores.vue`, `HoyView.vue` -- una sola lista por fecha, «Jornadas anteriores sin cerrar»; en SIN_ABRIR, compromisos de solo lectura y «Abrir».
-- [ ] `DiaView.vue` -- «Abrir jornada» en una fecha pasada SIN_ABRIR y, abierta, enlace a «Hoy» para resolverla y cerrarla.
-- [ ] `src/__tests__/{HoyView,DiaView}.spec.ts`, `e2e/regularizacion.spec.ts`.
+- [x] `abrir.rb`, `errores.rb` -- abrir hoy o antes; mensaje «No se puede abrir una jornada futura.».
+- [x] `estado_hoy.rb`, `swagger_helper.rb` -- `jornadas_sin_abrir_anteriores`.
+- [x] e2e de la API -- `jornada_de_ayer!` admite crear el ayer SIN_ABRIR.
+- [x] specs de operación y de request, `openapi.yaml` -- la matriz y el contrato.
+- [x] web `api:sync`, `mensajes.ts`, `stores/hoy.ts` (`abrirAnterior`), `stores/dia.ts` (`abrir`).
+- [x] `JornadasAnteriores.vue`, `HoyView.vue` -- una sola lista por fecha, «Jornadas anteriores sin cerrar»; en SIN_ABRIR, compromisos de solo lectura y «Abrir».
+- [x] `DiaView.vue` -- «Abrir jornada» en una fecha pasada SIN_ABRIR y, abierta, enlace a «Hoy» para resolverla y cerrarla.
+- [x] `src/__tests__/{HoyView,DiaView}.spec.ts`, `e2e/regularizacion.spec.ts`.
 
 **Acceptance Criteria:**
 - Given un ayer nunca abierto con un pendiente, when entro en «Hoy», lo abro, lo completo y confirmo el cierre, then desaparece de la lista y `/dia/:fecha` lo muestra CERRADA con su fecha (CA-JOR-13 a 15, 20, 24).
@@ -80,6 +80,11 @@ Web (`productivity-master-web`):
 ## Plan Change Log
 
 ## Review Triage Log
+
+Pasada 1 (quick): medium 1, low 1, false 0, maybe-false 0.
+
+- medium, patch: en «Hoy», una recarga fallida tras abrir se mostraba como apertura fallida; la fila queda abierta con la jornada que devolvió la API, con test.
+- low, patch: en `/dia`, la respuesta tardía tras abrir podía reemplazar otra fecha ya en pantalla; ahora solo se aplica a la misma fecha.
 
 ## Design Notes
 
