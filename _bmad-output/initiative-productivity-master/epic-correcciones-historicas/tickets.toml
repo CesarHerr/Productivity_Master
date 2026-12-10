@@ -1,0 +1,57 @@
+# Historias de la épica 6, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: corregir un cumplimiento a cancelado"
+description = "Correcciones::CorregirResultado y POST /compromisos/:id/correccion (lock_version): en una jornada CERRADA, un compromiso COMPLETADO por error pasa a CANCELADO con categoría, explicación y justificación de la corrección; se guarda el valor anterior, el nuevo y el momento en un registro de solo agregar, la jornada sigue CERRADA, y la vista del día muestra la corrección."
+verify = "Playwright cierra un día con un compromiso completado, lo corrige a cancelado en /dia/:fecha y ve la auditoría con la jornada CERRADA; RSpec cubre CA-DEC69-02, 04, 05 y 07, CA-JOR-16, 17 y 25, CA-DEC65-09, el rechazo fuera de CERRADA, de otras transiciones, de otro usuario y la versión obsoleta."
+covers = ["R1", "R2"]
+after = ["5.4"]
+hitl = false
+risk = "high"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-2, AD-3, AD-6, AD-10)"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Corregir un cumplimiento a reprogramado"
+description = "La corrección admite COMPLETADO a REPROGRAMADO con fecha de destino (hoy o futura): crea la continuación o vincula un candidato PENDIENTE por decisión explícita, aplicando origen y destino en una sola transacción; la web reutiliza el selector de fecha y de coincidencias de la reprogramación."
+verify = "Playwright corrige un día cerrado a reprogramado y ve la continuación en el destino; RSpec cubre CA-DEC69-06 y 08 a 14, CA-DEC67-01 a 12 en este flujo, destino CERRADO o pasado, tarea no ACTIVA y que un fallo no deja cambios parciales."
+covers = ["R2", "R3"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Corregir una justificación"
+description = "La categoría y la explicación de un compromiso CANCELADO o REPROGRAMADO de una jornada CERRADA se corrigen con justificación; la transición original no se modifica y las vistas muestran el valor vigente junto al historial."
+verify = "Playwright corrige la explicación de una cancelación cerrada y ve ambos valores; RSpec cubre CA-DEC69-03 y 04 y CA-DEC65-09."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Corregir tiempo o cantidad registrados"
+description = "En una jornada CERRADA, un avance se anula, se reemplaza o se agrega con justificación; el avance es de la fecha de esa jornada, sin solapes ni horas futuras, el original se conserva y los totales y el progreso de la tarea usan los avances vigentes."
+verify = "Playwright reemplaza un avance de un día cerrado y ve el total actualizado y la auditoría; RSpec cubre CA-DEC69-01 y 04, solapes, horas futuras, la anulación repetida y que nada cambia al fallar."
+covers = ["R1"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4]
+hitl = false
+risk = "low"
