@@ -1,0 +1,57 @@
+# Historias de la épica 4, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: reprogramar un compromiso a otra fecha"
+description = "Columna compromisos.continuacion_id, Compromisos::Reprogramar y POST /compromisos/:id/reprogramacion (lock_version, categoría, explicación, fecha y planificado opcional en la unidad de la meta de la tarea; omitido, la continuación no planifica nada): solo un PENDIENTE en jornada ABIERTA, que queda REPROGRAMADO e intacto, mientras en el destino nace un PENDIENTE de la misma tarea; rechaza fecha pasada, la misma fecha, destino CERRADA y, hasta la historia 2, cualquier destino con un compromiso de esa tarea; incluye el formulario en la web, en hoy y en las jornadas anteriores abiertas."
+verify = "Playwright reprograma un compromiso de hoy a mañana y lo ve pendiente en /dia/:fecha; RSpec cubre CA-DEC62-01, 03, 04, 07, 19 y 38 (la tarea sigue ACTIVA), CA-DEC65-01 a 06, CA-DEC67-13 y 14, S-07, la versión obsoleta y que un fallo no deja cambios parciales."
+covers = ["R1", "R2", "R4"]
+after = ["2.4", "2.6", "3.1"]
+hitl = false
+risk = "medium"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-2, AD-3, AD-4, AD-6, AD-10)"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Coincidencias en la fecha destino"
+description = "Si el destino ya tiene compromisos de la tarea, la API responde con todos los candidatos y su estado sin cambiar nada; la persona vincula un PENDIENTE como continuación, sin crear otro ni tocar su planificación, o cambia de fecha, y un candidato resuelto nunca es elegible."
+verify = "Playwright reprograma sobre un pendiente existente, lo vincula y no ve duplicados; RSpec cubre CA-DEC67-01 a 12, incluidos dos orígenes vinculados al mismo destino y un candidato que cambia de estado antes de confirmar."
+covers = ["R3"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Continuar con lo restante"
+description = "La API entrega lo restante de cada compromiso (planificado menos sus avances no anulados en la misma unidad, nada si no queda o no hay planificado) y el formulario lo propone, editable y vaciable, de modo que el caso 60/35/25 funciona hasta finalizar la tarea; una tarea sin meta se reprograma sin pedir cantidad; el endpoint de test de jornada de ayer admite una meta para preparar el caso."
+verify = "Playwright recorre el caso 60/35/25: avanza 35, reprograma con 25 propuestos, ve 35/60, registra 25 y finaliza la tarea; RSpec cubre CA-DEC62-02, 05, 06, 08, 09, la meta de cantidad y la tarea sin meta."
+covers = ["R1", "R2"]
+after = [2, "2.9", "3.5"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Ver de dónde viene y a dónde fue un compromiso"
+description = "En las vistas de día, un compromiso REPROGRAMADO muestra su fecha destino, categoría y explicación, y una continuación muestra las fechas de sus orígenes; «Prefiero reprogramar» del formulario de cancelación definitiva lo descarta y lleva a la vista de hoy (CA-DEC62-33), o solo lo cierra si no hay pendientes en jornadas abiertas."
+verify = "Playwright ve el motivo y el destino en el origen y la procedencia en el destino, también tras dos reprogramaciones sucesivas, y llega a la vista de hoy desde «Prefiero reprogramar»; RSpec cubre CA-DEC62-09 con una cadena de tres compromisos."
+covers = ["R1"]
+after = [3]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4]
+hitl = false
+risk = "low"

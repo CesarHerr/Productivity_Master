@@ -7,7 +7,7 @@ paradigm: 'Monolito modular en capas: SPA delgada + API Rails con operaciones de
 scope: 'Entrega 1 (ciclo diario) y su extensión 1.1 (correcciones FR-12)'
 status: final
 created: '2026-12-05'
-updated: '2026-12-05'
+updated: '2026-12-10'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-11, FR-13, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08]
 sources:
   - ../prd-productivity-master/prd-productivity-master.md
@@ -79,7 +79,7 @@ flowchart TD
 
 - **Binds:** FR-1, FR-2, FR-13, RF-017, RF-019, S-03
 - **Prevents:** doble contabilización de avances y dos dueños de la identidad de tarea.
-- **Rule:** `Tarea` es la identidad persistente. `Compromiso` pertenece a una `Tarea` y a una `Jornada`, y referencia opcionalmente a su compromiso de origen (`origen_id`) cuando nace de una reprogramación. `Avance` pertenece a exactamente un `Compromiso` y guarda su propia `fecha_ejecucion`: la fecha local de **inicio** de la sesión, calculada por `Calendario` con la zona vigente al comenzar (CA-DEC68-14..17), además de sus instantes reales de inicio y término. Esa fecha nunca se deriva de la jornada ni se divide entre días. Una continuación nunca copia avances: el progreso acumulado de una tarea se calcula sumando sus avances (en `queries/`), nunca se almacena. No se incorpora una tarea a una jornada donde ya tiene un compromiso PENDIENTE (S-06); en reprogramaciones, los candidatos existentes se resuelven según FR-13.
+- **Rule:** `Tarea` es la identidad persistente. `Compromiso` pertenece a una `Tarea` y a una `Jornada`, y, cuando se reprograma, referencia a su continuación (`continuacion_id`, en el origen): varios orígenes pueden compartir una continuación. `Avance` pertenece a exactamente un `Compromiso` y guarda su propia `fecha_ejecucion`: la fecha local de **inicio** de la sesión, calculada por `Calendario` con la zona vigente al comenzar (CA-DEC68-14..17), además de sus instantes reales de inicio y término. Esa fecha nunca se deriva de la jornada ni se divide entre días. Una continuación nunca copia avances: el progreso acumulado de una tarea se calcula sumando sus avances (en `queries/`), nunca se almacena. No se incorpora una tarea a una jornada donde ya tiene un compromiso PENDIENTE (S-06); en reprogramaciones, los candidatos existentes se resuelven según FR-13.
 
 ### AD-5 — El día actual lo calcula solo `Calendario`, en el servidor
 
@@ -159,7 +159,7 @@ erDiagram
   USER ||--o| PREFERENCIA_USUARIO : "zona válida conocida"
   TAREA ||--o{ COMPROMISO : "se asume en"
   JORNADA ||--o{ COMPROMISO : contiene
-  COMPROMISO |o--o{ COMPROMISO : "origen de continuación"
+  COMPROMISO }o--o| COMPROMISO : "continúa en"
   COMPROMISO ||--o{ AVANCE : registra
   TAREA ||--o{ TAREA_TRANSICION : historial
   COMPROMISO ||--o{ COMPROMISO_TRANSICION : historial
