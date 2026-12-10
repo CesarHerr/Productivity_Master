@@ -3,14 +3,14 @@ title: 'Corregir tiempo o cantidad registrados'
 type: 'feature'
 ticket: '4'
 created: '2026-12-10'
-status: 'planned'
+status: 'built'
 baseline_revision: 'api 0bfa04f, web 6de7116'
 route: 'full'
 route_source: 'auto'
 risk: 'high'
 review: 'quick'
 review_source: 'pinned'
-lenses_ran: []
+lenses_ran: ['quick']
 review_loop_iteration: 0
 context: []
 ---
@@ -55,19 +55,25 @@ Web: `CorreccionAvance.vue`, `CorreccionCompromiso.vue` (auditoría), `ListaComp
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] valores compartidos, operación, ruta y contrato.
-- [ ] specs de operación y request -- la matriz, citando CA-DEC69-01 y 04.
-- [ ] web `api:sync`, formulario, auditoría y totales.
-- [ ] `DiaView.spec.ts`, `e2e/correcciones.spec.ts`.
+- [x] valores compartidos, operación, ruta y contrato.
+- [x] specs de operación y request -- la matriz, citando CA-DEC69-01 y 04.
+- [x] web `api:sync`, formulario, auditoría y totales.
+- [x] `DiaView.spec.ts`, `e2e/correcciones.spec.ts`.
 
 **Acceptance Criteria:**
 - Given un día cerrado con tiempo registrado, when reemplazo un avance, then el original queda anulado, el total del día muestra el nuevo y la auditoría muestra ambos y la justificación.
 
 ## Implementation Notes
 
+- Decisión revisable por el PO: el avance agregado lleva la fecha de la jornada; el reemplazo conserva la del reemplazado, para que corregir una hora no mueva el trabajo de día.
+
 ## Plan Change Log
 
 ## Review Triage Log
+
+Revisión propia del diff: medium 1.
+
+- medium, patch: el reemplazo leía las horas en la zona actual y no en la del avance, así que tras cambiar de zona se movía un inicio que no se había tocado; ahora usa la del avance, con test.
 
 ## Verification
 
