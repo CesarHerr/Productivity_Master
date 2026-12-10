@@ -1,0 +1,46 @@
+# Historias de la épica 5, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: declarar descanso"
+description = "Jornadas::DeclararDescanso y POST /jornadas/:fecha/descanso (lock_version): solo una jornada ABIERTA sin compromisos PENDIENTES, de hoy o anterior, pasa a CERRADA con es_descanso, y la transición conserva que ese cierre fue un descanso; la web lo ofrece con confirmación en hoy y en las jornadas anteriores abiertas, y las vistas de día identifican el descanso."
+verify = "Playwright resuelve o reprograma los compromisos de hoy, declara descanso y ve la jornada CERRADA como descanso; RSpec cubre CA-JOR-10, 11 y 22, el bloqueo por pendientes, el rechazo desde SIN_ABRIR y CERRADA, la versión obsoleta y que declararlo no crea ni resuelve compromisos."
+covers = ["R1"]
+after = ["4.1"]
+hitl = false
+risk = "low"
+references = ["architecture-entrega-1/architecture-entrega-1.md (AD-2, AD-3, AD-6, AD-10)"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Regularizar días pasados"
+description = "La API lista las fechas anteriores a hoy con compromisos y sin cierre, aunque estén SIN_ABRIR, y permite abrir cualquier fecha pasada en su fecha original (deja de responder APERTURA_FUERA_DE_HOY; las futuras siguen rechazadas); la web las muestra una por una para abrir, resolver o reprogramar y confirmar el cierre o el descanso, y /dia/:fecha permite abrir una fecha pasada vacía."
+verify = "Playwright regulariza un día de ayer nunca abierto (lo abre, resuelve y cierra) y lo ve desaparecer de los pendientes; RSpec cubre CA-JOR-13 a 15, 20 y 24, CA-DEC64-01 a 04, CA-JOR-26 a 28 y el rechazo de fechas futuras."
+covers = ["R2", "R3"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Reabrir hoy desde descanso"
+description = "La reapertura de hoy acepta una jornada de descanso retirando la marca de forma explícita en la misma operación, con justificación; si falla, la jornada sigue CERRADA como descanso, y el historial conserva el descanso declarado."
+verify = "Playwright declara descanso, reabre confirmando el retiro de la marca y agrega una tarea; RSpec cubre CA-DEC61-09 a 14."
+covers = ["R4"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3]
+hitl = false
+risk = "low"
