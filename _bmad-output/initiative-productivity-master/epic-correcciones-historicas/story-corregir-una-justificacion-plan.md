@@ -3,14 +3,14 @@ title: 'Corregir una justificación'
 type: 'feature'
 ticket: '3'
 created: '2026-12-10'
-status: 'planned'
+status: 'built'
 baseline_revision: 'api 6ebf443, web 38a10cc'
 route: 'full'
 route_source: 'auto'
 risk: 'medium'
 review: 'quick'
 review_source: 'pinned'
-lenses_ran: []
+lenses_ran: ['quick']
 review_loop_iteration: 0
 context: []
 ---
@@ -51,10 +51,10 @@ Web: `CorreccionCompromiso.vue` (segundo formulario y auditoría), `ListaComprom
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] operación, JSON, ruta y contrato.
-- [ ] specs de operación y request -- la matriz, citando CA-DEC69-03, 04 y CA-DEC65-09.
-- [ ] web `api:sync`, formulario, fila, auditoría y mensajes.
-- [ ] `DiaView.spec.ts`, `e2e/correcciones.spec.ts`.
+- [x] operación, JSON, ruta y contrato.
+- [x] specs de operación y request -- la matriz, citando CA-DEC69-03, 04 y CA-DEC65-09.
+- [x] web `api:sync`, formulario, fila, auditoría y mensajes.
+- [x] `DiaView.spec.ts`, `e2e/correcciones.spec.ts`.
 
 **Acceptance Criteria:**
 - Given una cancelación de un día cerrado, when corrijo su explicación, then la fila muestra la nueva y la auditoría muestra ambas y la justificación; la jornada sigue CERRADA.
@@ -62,9 +62,15 @@ Web: `CorreccionCompromiso.vue` (segundo formulario y auditoría), `ListaComprom
 
 ## Implementation Notes
 
+- El valor vigente está en `Compromiso#justificacion_vigente`: el de la última corrección o, si no hay, el de la transición.
+- La cancelación ordinaria no mostraba su motivo en la fila; ahora sí, con el campo nuevo `cancelacion`.
+- Añadido sin que la historia lo pidiera: `CORRECCION_SIN_CAMBIOS`. Revisable por el PO.
+
 ## Plan Change Log
 
 ## Review Triage Log
+
+Revisión propia del diff, sin hallazgos que corregir.
 
 ## Verification
 
