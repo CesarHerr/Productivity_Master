@@ -45,3 +45,14 @@ Sin reprogramación: conservar avances al reprogramar es de epic-reprogramacion-
 
 - Waits on epic-tareas-y-compromisos because: los avances pertenecen a compromisos.
 - Decision: recibe de epic-tareas-y-compromisos CA-DEC62-16 y la parte de avances de CA-DEC62-39 (2026-12-06).
+- Decision (PO, 2026-12-09): el tiempo se registra con un formulario de inicio y fin; no hay cronómetro ni sesiones en curso.
+- Decision (PO, 2026-12-09): un avance mal registrado se anula con un registro nuevo; deja de sumar y permanece en el historial (AD-3: nada se edita ni se borra).
+- Decision (PO, 2026-12-09): solo se registra avance en un compromiso PENDIENTE de una jornada ABIERTA.
+- Decision (PO, 2026-12-09): tiempo siempre; cantidad solo si la tarea tiene meta de cantidad, con su unidad.
+- Decision (PO, 2026-12-09): un PR por repo al cerrar la épica, desde la rama `epic/3-avances`; no uno por historia.
+- Decision (PO, 2026-12-09): una sesión de tiempo admite inicio hoy o ayer (fecha local), también si la jornada del compromiso es anterior y sigue abierta.
+- Decision (PO, 2026-12-09): un avance de cantidad lleva fecha de hoy o de ayer, a elección; por defecto hoy.
+- Decision (PO, 2026-12-09): dos sesiones de tiempo de la persona no pueden solaparse; lo anulado no cuenta.
+- Decision (PO, 2026-12-09): solo se anula un avance de un compromiso PENDIENTE en jornada ABIERTA.
+- Assumption: sin cronómetro, la zona de la sesión es la vigente al registrarla; CA-DEC68-17 y 19 (cambio de zona con una sesión en curso) no aplican.
+- Assumption: una sesión dura entre 1 minuto y menos de 24 horas.
