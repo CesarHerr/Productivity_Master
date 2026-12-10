@@ -44,3 +44,6 @@ Sin correcciones de jornadas cerradas (epic-correcciones-historicas).
 
 - Waits on epic-reprogramacion-y-continuidad because: el descanso puede trasladar compromisos reprogramándolos.
 - Decision: la apertura de fechas pasadas (hoy rechazada con APERTURA_FUERA_DE_HOY) se habilita aquí, en R2 (2026-12-05).
+- Decision (2026-12-10): cualquier fecha pasada se puede abrir, cerrar o declarar descanso, también una sin compromisos y nunca abierta; esta sigue sin exigir regularización (R3).
+- Decision (2026-12-10): el descanso se puede declarar en cualquier jornada ABIERTA, también en una pasada que se está regularizando.
+- Decision (2026-12-10): corte en cuatro historias aprobado: descanso (tracer), regularización, reapertura desde descanso y refactor sweep.
