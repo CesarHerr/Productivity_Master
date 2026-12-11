@@ -3,14 +3,14 @@ title: 'Tracer: enfocar y detener en modo libre'
 type: 'feature'
 ticket: '1'
 created: '2026-12-11'
-status: 'ready-for-dev'
-baseline_revision: ''
+status: 'built'
+baseline_revision: 'api ae74bfdc7603b84bc25903ec3386a1530147ccb8; web b7aa2affc83d13f0084d9fd61b54f5b703ff9966'
 route: 'full'
 route_source: 'auto'
 risk: 'medium'
-review: ''
-review_source: ''
-lenses_ran: []
+review: 'quick'
+review_source: 'pinned'
+lenses_ran: ['quick']
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/initiative-productivity-master/architecture-entrega-1/architecture-entrega-1.md'
@@ -110,3 +110,17 @@ The focus row is transient state, not history: deleting it on stop does not brea
 - API: `bin/docker-test` -- all green; `RAILS_ENV=test bin/rails rswag:specs:swaggerize && git diff --stat swagger/` -- contract updated and committed.
 - Web: `npm run type-check && npm run test:unit -- --run && npm run lint` -- all green.
 - E2E: API and web stacks up, `docker compose run --rm e2e` -- all specs pass, including `foco.spec.ts`.
+
+## Review Triage Log
+
+Pase 1 (lente quick): 7 hallazgos. 3 se corrigen como parches, 1 se difiere a la 8.2 y 3 se rechazan.
+
+| Hallazgo | Veredicto | Ruta | Evidencia / acción |
+|---|---|---|---|
+| Un foco puede quedar atascado: compromiso resuelto, jornada cerrada o más de 24 h hacen fallar `Detener` para siempre y bloquean otro foco | medium | defer | Es real: Registrar exige PENDIENTE+ABIERTA y el rollback conserva el foco. El intent deja bloquear cerrar/resolver y adelantar la hora de fin para la 8.2 (Never); queda en deferred-work.md como requisito de la 8.2. |
+| El cambio de horario (fall-back) reconstruye HH:MM a la primera ocurrencia | low | reject | Pasa solo en la hora repetida una noche al año. Los avances manuales tienen el mismo límite, que ya está aceptado, y corregirlo exige cambiar Registrar, que el plan prohíbe. |
+| `foco.spec.ts` espera exactamente 25 min y una frontera de minuto da 26 | medium | patch | Detener trunca los dos extremos. Ahora el e2e acepta 25 o 26 y comenta por qué. |
+| El controller e2e hace `update!` sobre un modelo (AD-2) | low | patch | La mutación pasó a `E2e.retroceder_foco!`, que también comprueba `desechable?`, igual que `jornada_de_ayer!`. |
+| Un ejemplo de `iniciar_spec` no cita el criterio | low | patch | Renombrado con R1, AD-5. |
+| `MODO_INVALIDO` no está en la lista del plan | false | reject | El cuerpo `{modo}` del plan necesita validarse con un código estable (AD-9); no rompe nada y el contrato lo declara. |
+| `enfocar` no usa `recargarCon` | false | reject | `recargarCon` recibe un Compromiso y la respuesta de iniciar trae un foco. El fallback equivalente repone `estado.foco`. |
