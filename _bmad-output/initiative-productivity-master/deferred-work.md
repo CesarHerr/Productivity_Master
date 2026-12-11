@@ -23,3 +23,4 @@ Aceptado por el PO como límite (2026-12-11). Si llega a molestar, la salida es 
 - source_plan: `_bmad-output/initiative-productivity-master/epic-proyectos/story-renombrar-y-archivar-plan.md`
   summary: No test exercises the archive-versus-assign race (shared lock in `Tareas::Crear`/`Editar` against `FOR UPDATE` in `Proyectos::Archivar`).
   evidence: All specs are sequential (quick review, 2026-12-11); a two-connection spec would settle that the lock order holds. Unverified, medium if it fails.
+  resolved: story 9.6 (`spec/operations/proyectos/archivar_carrera_spec.rb`, two connections; it fails if `Archivar` loses its row lock).
