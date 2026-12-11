@@ -42,3 +42,7 @@ Las revisiones periódicas que deberían conservarse (RF-032) están fuera de la
 
 - Waits on epic-reprogramacion-y-continuidad because: reutiliza reprogramación y coincidencias.
 - Waits on epic-descanso-y-regularizacion because: corrige jornadas históricas cerradas.
+- Assumption (2026-12-10): corte en cinco historias: cancelado (tracer), reprogramado, justificación, tiempo o cantidad y refactor sweep. Revisable por el PO.
+- Assumption (2026-12-10): corregir tiempo o cantidad permite anular, reemplazar o agregar un avance de la fecha de la jornada, sin solapes ni horas futuras; el original se conserva. Revisable.
+- Assumption (2026-12-10): el destino de una corrección a REPROGRAMADO es hoy o una fecha futura, como en la reprogramación ordinaria. Revisable.
+- Assumption (2026-12-10): solo se corrigen las justificaciones de compromisos CANCELADOS o REPROGRAMADOS, no el motivo de reapertura. Revisable.
