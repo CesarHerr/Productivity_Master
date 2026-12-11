@@ -1,0 +1,56 @@
+# Historias de la épica 8, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: enfocar y detener en modo libre"
+description = "Un foco activo por persona guardado en la API (iniciar, consultar en /hoy, detener), un botón «Enfocar» en cada compromiso pendiente de hoy y un indicador con «Detener»; detener registra el avance de sesión con sus instantes reales."
+verify = "Playwright enfoca, recarga, detiene y ve el avance; RSpec cubre el foco único, otro usuario, compromiso no pendiente y jornada no abierta."
+covers = ["R1", "R2"]
+after = ["7.3"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Reglas de borde del foco activo"
+description = "Con un foco activo la API rechaza cerrar la jornada, declarar descanso, resolver el compromiso o su tarea y un avance manual que se cruce; menos de un minuto no se registra y la hora de fin se puede adelantar al detener; la web muestra cada rechazo con «Detener foco»."
+verify = "RSpec cubre cada operación rechazada y el foco corto o ajustado; Playwright intenta cerrar con un foco activo, lo detiene desde el mensaje y cierra."
+covers = ["R2", "R3"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pantalla de foco y Pomodoro"
+description = "Pantalla de foco con el título, el tiempo y lo que falta de lo planificado, cuenta regresiva en la pestaña y sonido; en Pomodoro 25/5 cada bloque de trabajo termina en un avance, también si terminó con la pestaña cerrada."
+verify = "Playwright con reloj simulado completa dos bloques y ve dos avances sin el descanso; Vitest cubre fases, bloques vencidos al volver y el título."
+covers = ["R1", "R2"]
+after = [2]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "¿Qué sigue?"
+description = "En la jornada de hoy, una tarjeta propone el compromiso pendiente con más tiempo planificado por cubrir (si ninguno tiene tiempo, el primero pendiente) y lo enfoca con un toque; se oculta con un foco activo."
+verify = "Playwright enfoca desde la tarjeta; Vitest cubre la elección, empates y la jornada sin pendientes."
+covers = ["R4"]
+after = [3]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4]
+hitl = false
+risk = "low"
