@@ -5,7 +5,7 @@ parent: none
 covers: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-11, FR-12, FR-13]
 after: []
 assignee: ""
-status: done
+status: in-progress
 risk: high
 ---
 
@@ -58,3 +58,6 @@ Sigue el alcance de [entrega-1-propuesta.md](prd-productivity-master/entrega-1-p
 - Decision: se agrega la épica 7 con tema claro u oscuro, edición de tareas, resumen con recuentos y sumas y registro de usuarios; revisa el «sin registro público» de S-01 (2026-12-10).
 - Parked: objetivos/hitos, planificación y revisión semanal/mensual, hábitos y estadísticas con fórmulas, fuera de la Entrega 1 por decisión del PO.
 - Decision: iniciativa cerrada. Las 7 épicas están mergeadas y cada criterio CA del alcance está citado en un test; el límite de zona en sesiones registradas tras viajar queda en [deferred-work.md](deferred-work.md) (2026-12-11).
+- Decision: se reabre la iniciativa con la épica 8, Focus: enfocar un compromiso en modo Pomodoro o libre y registrar su tiempo real como avance. Sale de una sesión de party mode (PO, 2026-12-11).
+- Parked: épica 9, proyectos de un usuario: una tarea pertenece a un solo proyecto y los miembros llevan rol (`lider` o `miembro`) desde el inicio (PO, 2026-12-11).
+- Parked: varios usuarios en un proyecto, como iniciativa aparte. El líder ve la categoría de cada justificación; la explicación es privada salvo que la persona marque compartirla con el líder, desmarcado por defecto (PO, 2026-12-11).

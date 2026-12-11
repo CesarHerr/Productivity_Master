@@ -47,3 +47,10 @@ slug = "epic-uso-diario-resumen-y-registro"
 title = "Ajustes de uso diario, resumen y registro"
 covers = []
 after = [{ epic = 6, needs = "estados y avances vigentes tras las correcciones" }]
+
+[[epic]]
+id = 8
+slug = "epic-focus"
+title = "Enfocar un compromiso y medir su tiempo real"
+covers = []
+after = [{ epic = 7, needs = "el resumen donde se ve el avance del foco" }]
