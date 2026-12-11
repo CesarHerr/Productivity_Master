@@ -47,3 +47,4 @@ Proyectos de una sola persona, en `productivity-master-api` y `productivity-mast
 
 - Decision: alcance «proyecto con tablero» y ciclo de vida «archivar» (PO, 2026-12-11).
 - Decision: los miembros llevan rol (`lider` o `miembro`) desde el inicio, aunque en esta épica solo exista el líder (PO, 2026-12-11).
+- Decision: aprobadas las seis historias; las columnas del tablero se calculan sin estados nuevos: Sin planificar (activa, sin compromiso pendiente ni avances), Planificada (compromiso pendiente sin avances), En curso (activa con avances o foco), Terminada (completada); las canceladas definitivamente no aparecen (PO, 2026-12-11).
