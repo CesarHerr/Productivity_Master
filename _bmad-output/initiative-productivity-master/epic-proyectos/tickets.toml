@@ -7,7 +7,7 @@ title = "Tracer: crear un proyecto y una tarea dentro de él"
 description = "Proyectos y miembros (rol líder) en la API, crear y listar proyectos, crear una tarea con proyecto opcional y ver su nombre en la tarea."
 verify = "Playwright crea un proyecto y una tarea en él; RSpec cubre la tarea individual, el rol del creador y el proyecto de otro usuario."
 covers = ["R1", "R2"]
-after = []
+after = ["8.5"]
 hitl = false
 risk = "medium"
 
