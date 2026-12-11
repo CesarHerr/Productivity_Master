@@ -1,0 +1,67 @@
+# Historias de la épica 10, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: crear un equipo e invitar con aceptación"
+description = "Equipos y miembros con rol; el creador es líder; invitar por email a un usuario registrado, que acepta o rechaza."
+verify = "Playwright crea el equipo, invita y acepta con otro usuario; RSpec cubre rechazo, invitación ajena y email no registrado."
+covers = ["R1"]
+after = ["9.6"]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Proyecto grupal del equipo"
+description = "Crear un proyecto de un equipo, que ven sus miembros y administra el líder; acceso por membresía."
+verify = "RSpec cubre miembro, líder y ajeno; Playwright ve el proyecto desde dos usuarios."
+covers = ["R2", "R6"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Tareas del proyecto asignadas a una persona"
+description = "El líder y los miembros crean tareas en el proyecto grupal y las asignan a una persona, que las trabaja en su jornada."
+verify = "RSpec cubre el alcance por membresía; Playwright asigna y la persona la trabaja."
+covers = ["R3", "R4"]
+after = [2]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Asignar a varias personas"
+description = "Una tarea con varias asignaciones, cada una con sus compromisos, avances y estado; la tarea termina cuando terminan todas."
+verify = "RSpec cubre estado derivado y totales sin doble conteo; Playwright con dos personas."
+covers = ["R4"]
+after = [3]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Avance y justificaciones para el líder"
+description = "El líder ve el avance por persona y la categoría de cada justificación; la explicación solo si se marcó compartir."
+verify = "RSpec cubre explicación compartida y privada; Playwright desde líder y miembro."
+covers = ["R5"]
+after = [3]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con pruebas de carrera y aislamiento entre equipos."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan."
+covers = []
+after = [1, 2, 3, 4, 5]
+hitl = false
+risk = "low"
