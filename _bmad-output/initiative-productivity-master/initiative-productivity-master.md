@@ -59,5 +59,5 @@ Sigue el alcance de [entrega-1-propuesta.md](prd-productivity-master/entrega-1-p
 - Parked: objetivos/hitos, planificación y revisión semanal/mensual, hábitos y estadísticas con fórmulas, fuera de la Entrega 1 por decisión del PO.
 - Decision: iniciativa cerrada. Las 7 épicas están mergeadas y cada criterio CA del alcance está citado en un test; el límite de zona en sesiones registradas tras viajar queda en [deferred-work.md](deferred-work.md) (2026-12-11).
 - Decision: se reabre la iniciativa con la épica 8, Focus: enfocar un compromiso en modo Pomodoro o libre y registrar su tiempo real como avance. Sale de una sesión de party mode (PO, 2026-12-11).
-- Parked: épica 9, proyectos de un usuario: una tarea pertenece a un solo proyecto y los miembros llevan rol (`lider` o `miembro`) desde el inicio (PO, 2026-12-11).
-- Parked: varios usuarios en un proyecto, como iniciativa aparte. El líder ve la categoría de cada justificación; la explicación es privada salvo que la persona marque compartirla con el líder, desmarcado por defecto (PO, 2026-12-11).
+- Decision: se agrega la épica 9, proyectos personales con tablero y archivado, preparada para miembros y roles; la parte grupal pasa a ser la épica 10 de esta iniciativa, ya no una iniciativa aparte (PO, 2026-12-11).
+- Decision: una tarea es individual (sin proyecto) o pertenece a un solo proyecto. Reemplaza el «exactamente un proyecto» de la sesión de party mode (PO, 2026-12-11).
