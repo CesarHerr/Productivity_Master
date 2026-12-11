@@ -1,0 +1,67 @@
+# Historias de la épica 7, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Elegir el tema claro u oscuro"
+description = "Un control en la barra y en el login con tres opciones (sistema, claro, oscuro), recordado en el navegador; por defecto sigue al sistema como hoy."
+verify = "Playwright elige oscuro, recarga y lo conserva; Vitest cubre las tres opciones."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Editar una tarea"
+description = "En /tareas, una tarea ACTIVA cambia de título y meta (lock_version); lo planificado en sus compromisos no cambia, y cada cambio queda en un registro de solo agregar. Con cantidades registradas no cambian el tipo ni la unidad de la meta."
+verify = "Playwright renombra una tarea y cambia su meta; RSpec cubre las validaciones de la creación, el bloqueo de unidad, la tarea no activa, otro usuario y la versión obsoleta."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Tracer: resumen de un período"
+description = "Pantalla /resumen con día, semana y mes y navegación entre períodos: compromisos por estado, tiempo y cantidad registrados, jornadas cerradas y de descanso, y lo que sigue abierto. La API calcula los recuentos y sumas; las vistas del día muestran también sus recuentos."
+verify = "Playwright cierra un día y ve sus cifras en la semana; RSpec cubre límites de semana y mes, zona horaria, avances anulados, estados corregidos y datos de otro usuario."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Evolución del período en gráficos"
+description = "El resumen de semana y mes muestra por día el tiempo registrado y los compromisos por resultado, con un enlace a cada día; legible en claro y oscuro y con las cifras también en texto."
+verify = "Playwright ve la semana y abre un día desde ella; Vitest cubre un período vacío y los valores de cada día."
+covers = ["R3"]
+after = [1, 3]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Registrar un usuario nuevo"
+description = "Formulario desde el login con email y contraseña confirmada; crea la cuenta, inicia la sesión y pide la zona horaria como hoy. Email único, contraseña de al menos 8 caracteres y límite de intentos."
+verify = "Playwright crea una cuenta y entra sin datos de otros; RSpec cubre email repetido o inválido, contraseña corta o distinta y el límite de intentos."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4, 5]
+hitl = false
+risk = "low"

@@ -54,4 +54,6 @@ Sigue el alcance de [entrega-1-propuesta.md](prd-productivity-master/entrega-1-p
 - Decision: el despliegue a producción está diferido en la arquitectura; mientras tanto, cada épica se verifica en local con su suite e2e y la CI. Antes de cerrar la iniciativa se agrega una épica de despliegue (2026-12-05).
 - Decision: no hay épica de plataforma separada; la plataforma es la historia 1 de epic-jornada-de-hoy (2026-12-05).
 - Decision: el catálogo de categorías (FR-11) vive en epic-tareas-y-compromisos; las épicas 4, 5 y 6 esperan a esa épica.
-- Parked: objetivos/hitos, planificación y revisión semanal/mensual, hábitos y estadísticas, fuera de la Entrega 1 por decisión del PO.
+- Decision: no habrá épica de despliegue; la aplicación se usa en local. Reemplaza la decisión de agregarla antes de cerrar la iniciativa (2026-12-10).
+- Decision: se agrega la épica 7 con tema claro u oscuro, edición de tareas, resumen con recuentos y sumas y registro de usuarios; revisa el «sin registro público» de S-01 (2026-12-10).
+- Parked: objetivos/hitos, planificación y revisión semanal/mensual, hábitos y estadísticas con fórmulas, fuera de la Entrega 1 por decisión del PO.
