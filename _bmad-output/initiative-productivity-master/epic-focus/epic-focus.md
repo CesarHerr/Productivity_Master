@@ -3,7 +3,7 @@ type: epic
 title: "Enfocar un compromiso y medir su tiempo real"
 parent: initiative-productivity-master
 covers: []
-after: [epic-uso-diario-resumen-y-registro]
+after: []
 assignee: ""
 risk: high
 ---
