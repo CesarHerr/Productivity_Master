@@ -54,3 +54,17 @@ slug = "epic-focus"
 title = "Enfocar un compromiso y medir su tiempo real"
 covers = []
 after = [{ epic = 7, needs = "el resumen donde se ve el avance del foco" }]
+
+[[epic]]
+id = 9
+slug = "epic-proyectos"
+title = "Agrupar tareas en proyectos personales y verlas en un tablero"
+covers = []
+after = [{ epic = 8, needs = "el foco, que el tablero y el resumen muestran como tiempo real" }]
+
+[[epic]]
+id = 10
+slug = "epic-equipos"
+title = "Trabajar proyectos en equipo con un líder"
+covers = []
+after = [{ epic = 9, needs = "proyectos, miembros y roles" }]

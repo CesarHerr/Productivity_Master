@@ -1,0 +1,67 @@
+# Historias de la épica 9, en orden de construcción.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracer: crear un proyecto y una tarea dentro de él"
+description = "Proyectos y miembros (rol líder) en la API, crear y listar proyectos, crear una tarea con proyecto opcional y ver su nombre en la tarea."
+verify = "Playwright crea un proyecto y una tarea en él; RSpec cubre la tarea individual, el rol del creador y el proyecto de otro usuario."
+covers = ["R1", "R2"]
+after = ["8.5"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Asignar y filtrar"
+description = "Cambiar o quitar el proyecto de una tarea existente, con su historial en la edición, y filtrar las tareas por proyecto."
+verify = "Playwright asigna, filtra y quita; RSpec cubre el historial y el proyecto ajeno."
+covers = ["R2", "R4"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Renombrar y archivar"
+description = "Renombrar un proyecto y archivar el que no tenga tareas activas, que deja de ofrecerse y conserva tareas e historial."
+verify = "RSpec cubre el rechazo con tareas activas y asignar a un archivado; Playwright renombra y archiva."
+covers = ["R1", "R5"]
+after = [2]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Tablero"
+description = "Una vista por proyecto con las columnas Sin planificar, Planificada, En curso y Terminada, calculadas por la API sin estados nuevos."
+verify = "RSpec cubre cada columna; Playwright ve una tarea cambiar de columna al planificarla, trabajarla y terminarla."
+covers = ["R3"]
+after = [3]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Resumen por proyecto"
+description = "El resumen separa lo planificado y el tiempo real por proyecto y para las tareas individuales."
+verify = "RSpec comprueba que la suma por proyecto iguala el total; Playwright lo ve en el resumen."
+covers = ["R4"]
+after = [4]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Refactor sweep"
+description = "Limpieza de lo diferido durante la épica, con alcance fijado al empezar desde los planes y revisiones."
+verify = "RSpec, Vitest, Playwright y la verificación del contrato pasan sin cambios de comportamiento."
+covers = []
+after = [1, 2, 3, 4, 5]
+hitl = false
+risk = "low"
