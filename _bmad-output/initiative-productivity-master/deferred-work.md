@@ -19,3 +19,7 @@ Aceptado por el PO como límite (2026-12-11). Si llega a molestar, la salida es 
 - source_plan: `_bmad-output/initiative-productivity-master/epic-focus/story-refactor-sweep-plan.md`
   summary: Choosing «Libre» in a commitment row marks the «Pomodoro 25/5» button as busy.
   evidence: In `ListaCompromisos.vue` only the Pomodoro button has `aria-busy`, true for either mode; `QueSigue.vue` tracks it per mode (quick review, 2026-12-11).
+
+- source_plan: `_bmad-output/initiative-productivity-master/epic-proyectos/story-renombrar-y-archivar-plan.md`
+  summary: No test exercises the archive-versus-assign race (shared lock in `Tareas::Crear`/`Editar` against `FOR UPDATE` in `Proyectos::Archivar`).
+  evidence: All specs are sequential (quick review, 2026-12-11); a two-connection spec would settle that the lock order holds. Unverified, medium if it fails.
