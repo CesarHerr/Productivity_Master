@@ -73,6 +73,13 @@ Web (`/home/cherrego/proyectos/Octatech/productivity-master-web`):
 **Acceptance Criteria:**
 - Given una tarea en un proyecto y otra individual, ambas con compromiso planificado y trabajo registrado esta semana, when la persona abre el resumen de la semana, then ve una fila por cada una con su planificado y su registrado, y las filas suman lo mismo que las cifras generales.
 
+## Implementation Notes
+
+- API: `AvancesVigentes.por_proyecto` (registrado) y `Resumen#por_proyecto` (planificado y filas); `swagger_helper` usa `allOf` + `nullable` para `proyecto`, porque un `$ref` con `nullable` se ignora. 629 pruebas y rubocop verdes.
+- Web: `ResumenPorProyecto.vue` bajo las cifras, antes de «Por día». Vitest 213 verdes, type-check y lint limpios; e2e de proyectos y resumen en chromium verdes.
+- El plan no se detuvo en el checkpoint de aprobación (el usuario pidió «sigue con la 9.5»). El criterio de planificado (excluye `CANCELADO` y `REPROGRAMADO`) es decisión de diseño de esta historia, ver Design Notes.
+- Revisión visual hecha el 2026-12-11 (Playwright en Docker, respuesta simulada): claro, oscuro y móvil de 375 px sin desbordes ni problemas de lectura.
+
 ## Design Notes
 
 El planificado excluye `CANCELADO` y `REPROGRAMADO` por decisión de diseño de esta historia (el épico no lo fija); es un solo filtro en `Resumen` si el PO prefiere otro criterio.
