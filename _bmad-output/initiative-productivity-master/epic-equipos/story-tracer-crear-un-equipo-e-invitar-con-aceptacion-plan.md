@@ -84,6 +84,8 @@ Web (`../productivity-master-web`):
 
 Baselines de los otros repos: api `b9a1f1259228cdb8474bf831eea9e9da287ed2a1`, web `caca7c12f10d6a0917f52baddd6051c8f9a071a5`. Se implementa directo, sin subagente de código (regla del proyecto).
 
+Por petición del usuario, ningún endpoint de lectura puede tener N+1: `spec/requests/api/v1/sin_n_mas_uno_spec.rb` mide las consultas con 1 y con 4 registros. Encontró un N+1 previo en `GET /hoy` (una precarga por jornada anterior): `CompromisoJson.listas` precarga todas a la vez.
+
 ## Plan Change Log
 
 ## Review Triage Log
@@ -97,7 +99,7 @@ Pase 1 (quick, un revisor). 0 high, 2 medium, 2 low rechazados, 1 false, 1 low.
 | Faltan specs de operación por operación | low | rechazado | Los request specs cubren cada fila de la matriz y la carrera tiene spec propia; añadirlas duplica pruebas. |
 | `recargar()` del store traga el error de recarga | low | rechazado | Es el mismo patrón de `stores/proyectos.ts`; el peor caso es un clic repetido que muestra «ya fue respondida». |
 | `tickets.toml` sin actualizar | false | rechazado | El flujo prohíbe escribir en los tickets (`pull` y `mark` son del usuario). |
-| N+1 en `GET /equipos` | low | rechazado | Un usuario tiene pocos equipos; el arreglo añade preload y complejidad. |
+| N+1 en `GET /equipos` | low | patch (revertido el rechazo) | El usuario pidió cero N+1 en el proyecto: `EquipoJson` ya precarga. |
 
 ## Design Notes
 
