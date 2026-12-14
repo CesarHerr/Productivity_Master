@@ -90,7 +90,7 @@ Baselines de los otros repos: api `44cd05d`, web `82a823f`. Implementado directo
 
 Cambios respecto al plan: `ProyectoJson.call` recibe `roles` (un hash `equipo_id => rol` leído una vez) para no hacer una consulta por proyecto; los selectores de proyecto de las tareas usan `proyectos.paraTareas` (solo personales); `PROYECTO_DUPLICADO` dice «Ya existe un proyecto con ese nombre.» porque ahora también puede ser del equipo.
 
-Verificación: RSpec 673 verdes, rubocop limpio, Vitest 221, type-check y lint limpios, e2e completo (43) verde con `proyectos-equipo.spec.ts`. Falta la revisión visual en claro, oscuro y 375 px.
+Verificación: RSpec 673 verdes, rubocop limpio, Vitest 221, type-check y lint limpios, e2e completo (43) verde con `proyectos-equipo.spec.ts`. Revisión visual hecha (claro, oscuro, 1100 y 375 px, líder y miembro) con el contenedor e2e, porque el navegador del MCP no está instalado: a 375 px el selector aplastaba el campo del nombre; el formulario se apila en pantallas estrechas (web `923efbe`).
 
 ## Plan Change Log
 
