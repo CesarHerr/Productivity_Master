@@ -3,7 +3,7 @@ title: 'Proyecto grupal del equipo'
 type: 'feature'
 ticket: '2'
 created: '2026-12-13'
-status: 'in-progress'
+status: 'in-review'
 baseline_revision: 'c63ce2d'
 route: 'full'
 route_source: 'auto'
@@ -83,6 +83,14 @@ Web (`../productivity-master-web`):
 
 **Manual checks (if no CLI):**
 - Ver `/proyectos` en claro, oscuro y 375 px con Playwright MCP.
+
+## Implementation Notes
+
+Baselines de los otros repos: api `44cd05d`, web `82a823f`. Implementado directo, sin subagente de código. Commits: api `85d31fb`.
+
+Cambios respecto al plan: `ProyectoJson.call` recibe `roles` (un hash `equipo_id => rol` leído una vez) para no hacer una consulta por proyecto; los selectores de proyecto de las tareas usan `proyectos.paraTareas` (solo personales); `PROYECTO_DUPLICADO` dice «Ya existe un proyecto con ese nombre.» porque ahora también puede ser del equipo.
+
+Verificación: RSpec 673 verdes, rubocop limpio, Vitest 221, type-check y lint limpios, e2e completo (43) verde con `proyectos-equipo.spec.ts`. Falta la revisión visual en claro, oscuro y 375 px.
 
 ## Plan Change Log
 
