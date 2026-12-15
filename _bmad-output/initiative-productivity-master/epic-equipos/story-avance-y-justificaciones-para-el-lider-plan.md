@@ -3,7 +3,7 @@ title: 'Avance y justificaciones para el líder'
 type: 'feature'
 ticket: '5'
 created: '2026-12-14'
-status: 'in-review'
+status: 'built'
 baseline_revision: 'b3bad44'
 route: 'full'
 route_source: 'auto'
@@ -90,9 +90,30 @@ Web (`../productivity-master-web`):
 
 ## Implementation Notes
 
+Baselines de los otros repos: api `36e3f50`, web `ef1b815`. Implementado directo, sin subagente. Commits: api `f1c6b61`, `5f2bd3f` y `24ded2d`; web `2e777dd`.
+
+Cambios respecto al plan:
+- La marca se guarda en `compromiso_transiciones.compartida_con_lider` y `tarea_asignaciones.compartida_con_lider`; en las correcciones va en `nuevo["compartida"]` solo cuando es verdadera, para no cambiar la forma de lo ya registrado.
+- También `CorregirResultado` acepta la marca (escribe una justificación nueva); el plan solo nombraba `CorregirJustificacion`.
+- `CompromisoJson` suma `compartida` a `cancelacion` y `reprogramacion` (aditivo) para que corregir parta de la marca vigente; `AvanceEquipo` suma `meta_unidad` para leer la cantidad.
+- «Es de equipo» en la web se decide por `tarea.asignados.length > 0`; no hizo falta tocar `TareaJson`.
+- En cancelar tarea y finalizar tarea una sola casilla vale para la justificación de la parte y para todas las cancelaciones preparadas.
+- Cuando el líder cierra una tarea con cancelación, su justificación queda compartida (es suya).
+
+Verificación: RSpec 752 verdes, rubocop limpio, Vitest 237, type-check y lint limpios, e2e completo (46) verde con `avance-lider.spec.ts`. Revisión visual de la vista del líder y de la casilla no hecha.
+
 ## Plan Change Log
 
 ## Review Triage Log
+
+Revisión del diff hecha en línea, sin subagente de revisión.
+
+| Hallazgo | Veredicto | Evidencia |
+|----------|-----------|-----------|
+| Los specs de correcciones comparaban la forma exacta de `anterior`/`nuevo` | medium, corregido | la marca se guarda solo si es verdadera |
+| Corregir una justificación compartida la habría descompartido sin avisar | medium, corregido | `compartida` en el JSON y casilla precargada |
+| Etiqueta «Compartir la explicación…» choca con `getByLabel('Explicación')` | low, cubierto | el e2e usa `exact: true` |
+| Una persona que deja el equipo conserva sus justificaciones visibles | low, diferido | no hay baja de miembros en la épica |
 
 ## Design Notes
 
