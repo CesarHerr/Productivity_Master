@@ -24,3 +24,7 @@ Aceptado por el PO como límite (2026-12-11). Si llega a molestar, la salida es 
   summary: No test exercises the archive-versus-assign race (shared lock in `Tareas::Crear`/`Editar` against `FOR UPDATE` in `Proyectos::Archivar`).
   evidence: All specs are sequential (quick review, 2026-12-11); a two-connection spec would settle that the lock order holds. Unverified, medium if it fails.
   resolved: story 9.6 (`spec/operations/proyectos/archivar_carrera_spec.rb`, two connections; it fails if `Archivar` loses its row lock).
+
+- source_plan: `_bmad-output/initiative-productivity-master/epic-equipos/story-refactor-sweep-plan.md`
+  summary: A person who leaves a team keeps their task assignments and their justifications visible to the leader.
+  evidence: The epic has no member removal (reviews of 10.3, 10.4 and 10.5). When that story exists, decide whether the work and the shared explanations stay with the task or go with the person.
