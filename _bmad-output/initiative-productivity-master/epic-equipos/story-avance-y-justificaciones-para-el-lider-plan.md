@@ -100,7 +100,9 @@ Cambios respecto al plan:
 - En cancelar tarea y finalizar tarea una sola casilla vale para la justificación de la parte y para todas las cancelaciones preparadas.
 - Cuando el líder cierra una tarea con cancelación, su justificación queda compartida (es suya).
 
-Verificación: RSpec 752 verdes, rubocop limpio, Vitest 237, type-check y lint limpios, e2e completo (46) verde con `avance-lider.spec.ts`. Revisión visual de la vista del líder y de la casilla no hecha.
+Commits posteriores a la revisión: api `fabeeae`, web `aea5a2d`.
+
+Verificación: RSpec 753 verdes, rubocop limpio, Vitest 240, type-check y lint limpios, e2e completo (46) verde con `avance-lider.spec.ts`. Revisión visual hecha con el contenedor e2e en claro, oscuro y 375 px (vista del líder y casilla de compartir).
 
 ## Plan Change Log
 
@@ -113,7 +115,9 @@ Revisión del diff hecha en línea, sin subagente de revisión.
 | Los specs de correcciones comparaban la forma exacta de `anterior`/`nuevo` | medium, corregido | la marca se guarda solo si es verdadera |
 | Corregir una justificación compartida la habría descompartido sin avisar | medium, corregido | `compartida` en el JSON y casilla precargada |
 | Etiqueta «Compartir la explicación…» choca con `getByLabel('Explicación')` | low, cubierto | el e2e usa `exact: true` |
-| Una persona que deja el equipo conserva sus justificaciones visibles | low, diferido | no hay baja de miembros en la épica |
+| La casilla se partía en dos líneas en escritorio y la etiqueta de estado quedaba sangrada en móvil | low, corregido | revisión visual; casilla a ancho completo de la rejilla y nombre en flex |
+| Faltaba probar la casilla de cancelar tarea y el parámetro por HTTP | low, corregido | `CancelarTarea.spec.ts` y `proyectos_avance_spec.rb` |
+| Una persona que deja el equipo conserva sus justificaciones visibles | low, diferido a 10.6 | no hay baja de miembros en la épica |
 
 ## Design Notes
 
